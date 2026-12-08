@@ -6,9 +6,11 @@
   <meta name="description" content="Учебный интернет-магазин: главная страница проекта.">
   <title>Главная – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -17,7 +19,7 @@
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html">Главная</a>
+            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="catalog.html">Каталог</a>
@@ -51,7 +53,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" class="main">
 
     <section class="hero">
       <h1>Учебный интернет-магазин</h1>
@@ -74,38 +76,68 @@
     </section>
 
     <section class="section" id="popular">
-  <h2>Популярные товары</h2>
+      <h2>Популярные товары</h2>
 
-  <div class="products-grid">
-    <article class="product-card product-card--featured">
-      <span class="product-card__badge">Хит</span>
-      <h3 class="product-card__title">Топ</h3>
-      <p class="product-card__description">Краткое описание учебного товара.</p>
-      <p class="product-card__price">Цена: 999 руб.</p>
-      <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
-        Заказать
-      </button>
-    </article>
+      <div class="products-grid">
+        <article class="product-card product-card--featured">
+          <span class="product-card__badge">Хит</span>
+          <div class="product-card__image-wrapper">
+            <img
+              src="images/топ.png"
+              alt="Топ"
+              width="256"
+              height="256"
+              loading="lazy"
+              class="product-card__image"
+            >
+          </div>
+          <h3 class="product-card__title">Топ</h3>
+          <p class="product-card__description">Краткое описание учебного товара.</p>
+          <p class="product-card__price">Цена: 999 руб.</p>
+          <button class="button button--primary product-card__button" type="button" data-product="Товар 1">
+            Заказать
+          </button>
+        </article>
 
-    <article class="product-card">
-      <h3 class="product-card__title">Юбка</h3>
-      <p class="product-card__description">Краткое описание учебного товара.</p>
-      <p class="product-card__price">Цена: 1500 руб.</p>
-      <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
-        Заказать
-      </button>
-    </article>
+        <article class="product-card">
+          <div class="product-card__image-wrapper">
+            <img
+              src="images/юбка.png"
+              alt="Юбка"
+              width="256"
+              height="256"
+              loading="lazy"
+              class="product-card__image"
+            >
+          </div>
+          <h3 class="product-card__title">Юбка</h3>
+          <p class="product-card__description">Краткое описание учебного товара.</p>
+          <p class="product-card__price">Цена: 1500 руб.</p>
+          <button class="button button--primary product-card__button" type="button" data-product="Товар 2">
+            Заказать
+          </button>
+        </article>
 
-    <article class="product-card">
-      <h3 class="product-card__title">Джинсы</h3>
-      <p class="product-card__description">Краткое описание учебного товара.</p>
-      <p class="product-card__price">Цена: 4000 руб.</p>
-      <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
-        Заказать
-      </button>
-    </article>
-  </div>
-</section>
+        <article class="product-card">
+          <div class="product-card__image-wrapper">
+            <img
+              src="images/джинсы.png"
+              alt="Джинсы"
+              width="256"
+              height="256"
+              loading="lazy"
+              class="product-card__image"
+            >
+          </div>
+          <h3 class="product-card__title">Джинсы</h3>
+          <p class="product-card__description">Краткое описание учебного товара.</p>
+          <p class="product-card__price">Цена: 4000 руб.</p>
+          <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
+            Заказать
+          </button>
+        </article>
+      </div>
+    </section>
 
     <aside class="aside-info">
       <h2>Информация для студентов</h2>
@@ -115,23 +147,21 @@
         БЭМ-структура и адаптивная версия сайта.
       </p>
     </aside>
+
     <section class="section">
       <h2>Часто задаваемые вопросы</h2>
-      
+
       <div class="faq-list">
-        <!-- Вопрос 1 -->
         <details class="faq-item">
           <summary class="faq-item__question">Как правильно выбрать размер?</summary>
           <p class="faq-item__answer">Обратите внимание на таблицу размеров на странице товара. Измерьте свои параметры (грудь, талия, бедра) и сравните с данными в таблице. Если вы между размерами, рекомендуем брать больший.</p>
         </details>
-        
-        <!-- Вопрос 2 -->
+
         <details class="faq-item">
           <summary class="faq-item__question">Из какого материала сделана одежда?</summary>
           <p class="faq-item__answer">Состав указан в таблице характеристик. Мы используем только качественные и безопасные ткани, которые не вызывают раздражения и долго носятся.</p>
         </details>
-        
-        <!-- Вопрос 3 -->
+
         <details class="faq-item">
           <summary class="faq-item__question">Можно ли обменять товар, если он не подошел?</summary>
           <p class="faq-item__answer">Да, вы можете обменять товар на другой размер в течение 14 дней с момента получения, при условии, что сохранены бирки и оригинальная упаковка.</p>
@@ -227,7 +257,7 @@
 
       <div class="order-form__field order-form__field--checkbox">
         <label class="order-form__label order-form__label--checkbox">
-        <input
+          <input
             class="order-form__checkbox"
             id="order-agreement"
             name="agreement"
