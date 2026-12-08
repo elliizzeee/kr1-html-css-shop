@@ -7,10 +7,10 @@
   <title>Оформление заявки – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
-
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -28,7 +28,7 @@
             <a class="site-nav__link" href="product.html">Товар</a>
           </li>
           <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="order.html">Заявка</a>
+            <a class="site-nav__link site-nav__link--active" href="order.html" aria-current="page">Заявка</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
@@ -38,7 +38,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" class="main">
 
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
