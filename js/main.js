@@ -1,55 +1,59 @@
+// ==========================================
+// 1. Модальное окно и форма заявки
+// ==========================================
 const orderDialog = document.getElementById('order-dialog');
 const orderButtons = document.querySelectorAll('.product-card__button');
 const closeDialogButton = document.getElementById('close-order-dialog');
 const selectedProductInput = document.getElementById('selected-product');
 
-// Обернули в проверку, чтобы не было ошибок на страницах без формы
 if (orderDialog) {
   orderButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const productName = button.dataset.product;
-      selectedProductInput.value = productName;
+      if (selectedProductInput) selectedProductInput.value = productName;
       orderDialog.showModal();
     });
   });
 
-  closeDialogButton.addEventListener('click', () => {
-    orderDialog.close();
-  });
+  if (closeDialogButton) {
+    closeDialogButton.addEventListener('click', () => {
+      orderDialog.close();
+    });
+  }
 
   const orderForm = document.getElementById('order-form');
   const successMessage = document.getElementById('success-message');
 
-  orderForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+  if (orderForm) {
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formElements = Array.from(orderForm.elements);
 
-    const formElements = Array.from(orderForm.elements);
-
-    formElements.forEach((element) => {
-      if (element.willValidate) {
-        element.removeAttribute('aria-invalid');
-      }
-    });
-
-    if (!orderForm.checkValidity()) {
       formElements.forEach((element) => {
-        if (element.willValidate && !element.checkValidity()) {
-          element.setAttribute('aria-invalid', 'true');
-        }
+        if (element.willValidate) element.removeAttribute('aria-invalid');
       });
-      orderForm.reportValidity();
-      return;
-    }
 
-    successMessage.hidden = false;
-    orderForm.reset();
-    orderDialog.close();
-  });
+      if (!orderForm.checkValidity()) {
+        formElements.forEach((element) => {
+          if (element.willValidate && !element.checkValidity()) {
+            element.setAttribute('aria-invalid', 'true');
+          }
+        });
+        orderForm.reportValidity();
+        return;
+      }
+
+      if (successMessage) successMessage.hidden = false;
+      orderForm.reset();
+      orderDialog.close();
+    });
+  }
 }
 
-// Кнопка "Наверх"
+// ==========================================
+// 2. Кнопка "Наверх"
+// ==========================================
 const scrollTopButton = document.getElementById('scroll-top');
-
 if (scrollTopButton) {
   window.addEventListener('scroll', () => {
     if (window.scrollY > 300) {
@@ -60,44 +64,135 @@ if (scrollTopButton) {
   });
 
   scrollTopButton.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
 
-// --- Практика 15: Работа с объектом товара ---
-
-function formatPrice(price) {
-  return `${price} руб.`;
-}
-
-const discountValue = product.price * product.discountPercent / 100;
-const finalPrice = product.price - discountValue;
-
-function getProductStatus(isAvailable) {
-  if (isAvailable) {
-    return 'Товар доступен для заказа';
-  } else {
-    return 'Товара нет в наличии';
-  }
-}
-
-function getProductDescription(product) {
-  return `${product.title} — ${formatPrice(finalPrice)} (скидка ${product.discountPercent}%)`;
-}
-
-console.log('Название:', product.title);
-console.log('Старая цена:', formatPrice(product.price));
-console.log('Размер скидки:', formatPrice(discountValue));
-console.log('Итоговая цена:', formatPrice(finalPrice));
-console.log('Статус:', getProductStatus(product.isAvailable));
-console.log('Описание:', getProductDescription(product));
-
+// ==========================================
+// 3. ПОИСК И ФИЛЬТР НАЛИЧИЯ (Каталог)
+// ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-  const messageElement = document.querySelector('.js-message');
-  if (messageElement) {
-    messageElement.textContent = `Данные загружены: ${getProductDescription(product)}. ${getProductStatus(product.isAvailable)}`;
+  const searchInput = document.getElementById('search-input');
+  const instockCheckbox = document.getElementById('instock-checkbox');
+
+  // Если мы не на странице каталога — выходим
+  if (!searchInput || !instockCheckbox) return;
+
+  const productCards = document.querySelectorAll('.product-card');
+
+  function filterProducts() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const onlyInStock = instockCheckbox.checked;
+
+    productCards.forEach(card => {
+      // Берем данные из data-атрибутов
+      const title = card.getAttribute('data-title') || '';
+      const inStock = card.getAttribute('data-instock') === 'true';
+
+      const matchesSearch = title.toLowerCase().includes(searchText);
+      const matchesStock = !onlyInStock || inStock;
+
+      // Скрываем или показываем карточку
+      if (matchesSearch && matchesStock) {
+        card.style.display = ''; // возвращаем как было (flex/grid)
+      } else {
+        card.style.display = 'none'; // скрываем
+      }
+    });
+  }
+
+  searchInput.addEventListener('input', filterProducts);
+  instockCheckbox.addEventListener('change', filterProducts);
+});
+
+// ==========================================
+// 4. ТЁМНАЯ ТЕМА
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const themeToggle = document.getElementById('theme-toggle');
+  
+  if (themeToggle) {
+    // Проверяем сохраненную тему при загрузке
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-theme');
+      themeToggle.textContent = '☀️';
+    }
+
+    // Переключение по клику
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      
+      if (document.body.classList.contains('dark-theme')) {
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '☀️';
+      } else {
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      }
+    });
+  }
+});
+
+// ==========================================
+// 5. ПРАКТИКА 15 (Данные о товаре)
+// ==========================================
+if (typeof product !== 'undefined') {
+  const discountValue = product.price * product.discountPercent / 100;
+  const finalPrice = product.price - discountValue;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messageElement = document.querySelector('.js-message');
+    if (messageElement) {
+      messageElement.textContent = `Данные загружены: ${product.title} — ${finalPrice} руб. (скидка ${product.discountPercent}%)`;
+    }
+  });
+}
+
+// --- Фича: Динамическая цена в модальном окне ---
+document.addEventListener('DOMContentLoaded', () => {
+  const productInfoBlock = document.getElementById('product-price-info');
+  const modalProductName = document.getElementById('modal-product-name');
+  const modalProductPrice = document.getElementById('modal-product-price');
+  const orderButtons = document.querySelectorAll('.product-card__button');
+
+  // Мы знаем, что в data.js у нас объект product с ценой 4000 и скидкой 10%.
+  // Давай используем его, чтобы посчитать цену со скидкой.
+  if (typeof product !== 'undefined') {
+    const discountValue = product.price * product.discountPercent / 100;
+    const finalPrice = product.price - discountValue;
+    const formattedFinalPrice = `${finalPrice} руб. (вместо ${product.price} руб.)`;
+
+    // Вешаем событие на все кнопки заказа в карточках
+    orderButtons.forEach(button => {
+      // Удаляем старые обработчики, чтобы не было дублей
+      const newButton = button.cloneNode(true);
+      button.parentNode.replaceChild(newButton, button);
+
+      newButton.addEventListener('click', () => {
+        const productName = newButton.dataset.product;
+        
+        // Если это "Товар 3" (Джинсы), показываем скидку
+        if (productName === 'Товар 3') {
+          if (productInfoBlock) {
+            productInfoBlock.style.display = 'block';
+            if (modalProductName) modalProductName.textContent = 'Джинсы классические';
+            if (modalProductPrice) modalProductPrice.textContent = formattedFinalPrice;
+          }
+        } else {
+          // Для остальных товаров просто показываем название
+          if (productInfoBlock) {
+            productInfoBlock.style.display = 'block';
+            if (modalProductName) modalProductName.textContent = productName;
+            if (modalProductPrice) modalProductPrice.textContent = 'Цена без скидки';
+          }
+        }
+
+        // Открываем модалку
+        const orderDialog = document.getElementById('order-dialog');
+        if (orderDialog) {
+          orderDialog.showModal();
+        }
+      });
+    });
   }
 });

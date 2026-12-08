@@ -16,6 +16,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -97,10 +98,19 @@
     <section class="catalog-products">
       <h2>Список товаров</h2>
 
+      <!-- Блок поиска и фильтра наличия -->
+      <div class="catalog-controls" style="margin-bottom: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px; background-color: var(--color-surface); border-radius: var(--radius-md);">
+        <input type="text" id="search-input" placeholder="Поиск по названию..." style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px; flex-grow: 1; min-width: 200px;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold;">
+          <input type="checkbox" id="instock-checkbox">
+          Только в наличии
+        </label>
+      </div>
+
       <div class="products-grid">
 
-        <!-- 1. Топ -->
-        <article class="product-card">
+        <!-- 1. Топ (в наличии) -->
+        <article class="product-card" data-title="Топ" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/топ.png"
@@ -119,8 +129,9 @@
           </div>
         </article>
 
-        <!-- 2. Юбка -->
-        <article class="product-card">
+        <!-- 2. Юбка (НЕТ в наличии) -->
+        <article class="product-card" data-title="Юбка" data-instock="false">
+          <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
             <img
               src="images/юбка.png"
@@ -139,8 +150,8 @@
           </div>
         </article>
 
-        <!-- 3. Джинсы -->
-        <article class="product-card">
+        <!-- 3. Джинсы (в наличии) -->
+        <article class="product-card" data-title="Джинсы" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/джинсы.png"
@@ -154,13 +165,16 @@
           <div class="product-card__content">
             <h3 class="product-card__title">Джинсы</h3>
             <p class="product-card__description">Классические синие джинсы.</p>
-            <p class="product-card__price">Цена: 4000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <p class="product-card__price">
+              <span style="text-decoration: line-through; color: var(--color-muted); font-size: 14px;">4000 руб.</span>
+              <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
+            </p>
+            <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
           </div>
         </article>
 
-        <!-- 4. Шорты -->
-        <article class="product-card">
+        <!-- 4. Шорты (в наличии) -->
+        <article class="product-card" data-title="Шорты" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/шорты.png"
@@ -179,8 +193,8 @@
           </div>
         </article>
 
-        <!-- 5. Носки -->
-        <article class="product-card">
+        <!-- 5. Носки (в наличии) -->
+        <article class="product-card" data-title="Носки" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/носки.png"
@@ -199,8 +213,8 @@
           </div>
         </article>
 
-        <!-- 6. Рубашка -->
-        <article class="product-card">
+        <!-- 6. Рубашка (в наличии) -->
+        <article class="product-card" data-title="Рубашка" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/рубашка.png"
@@ -219,8 +233,8 @@
           </div>
         </article>
 
-        <!-- 7. Лонгслив -->
-        <article class="product-card">
+        <!-- 7. Лонгслив (в наличии) -->
+        <article class="product-card" data-title="Лонгслив" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/лонгслив.png"
@@ -239,8 +253,8 @@
           </div>
         </article>
 
-        <!-- 8. Кардиган -->
-        <article class="product-card">
+        <!-- 8. Кардиган (в наличии) -->
+        <article class="product-card" data-title="Кардиган" data-instock="true">
           <div class="product-card__image-wrapper">
             <img
               src="images/кардиган.png"
@@ -259,8 +273,9 @@
           </div>
         </article>
 
-        <!-- 9. Футболка -->
-        <article class="product-card">
+        <!-- 9. Футболка (НЕТ в наличии) -->
+        <article class="product-card" data-title="Футболка" data-instock="false">
+          <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
             <img
               src="images/футболка.png"

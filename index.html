@@ -16,6 +16,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -65,7 +66,6 @@
       </p>
       <a class="button" href="#popular">Перейти к товарам</a>
       
-      <!-- Блок для вывода текста из JS -->
       <p class="js-message" aria-live="polite" style="font-weight: bold; color: var(--color-primary); margin-top: 16px;"></p>
     </section>
 
@@ -135,8 +135,11 @@
           </div>
           <h3 class="product-card__title">Джинсы</h3>
           <p class="product-card__description">Краткое описание учебного товара.</p>
-          <p class="product-card__price">Цена: 4000 руб.</p>
-          <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
+            <p class="product-card__price">
+              <span style="text-decoration: line-through; color: var(--color-muted); font-size: 14px;">4000 руб.</span>
+              <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
+            </p>
+            <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>          <button class="button button--primary product-card__button" type="button" data-product="Товар 3">
             Заказать
           </button>
         </article>
@@ -185,6 +188,10 @@
 
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
       <input id="selected-product" name="selected-product" type="hidden">
+      <div id="product-price-info" style="margin-bottom: 16px; padding: 12px; background-color: var(--color-surface-accent); border-radius: var(--radius-sm); display: none;">
+        <p style="margin: 0; font-size: 14px;">Вы выбрали: <strong id="modal-product-name"></strong></p>
+        <p style="margin: 4px 0 0 0; font-size: 14px;">Цена со скидкой: <strong id="modal-product-price" style="color: var(--color-danger);"></strong></p>
+      </div>
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-name">Имя</label>
