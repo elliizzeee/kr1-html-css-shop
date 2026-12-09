@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-  <title>Каталог товаров – Учебный интернет-магазин</title>
+  <meta name="description" content="Каталог товаров DRESS.">
+  <title>Каталог товаров – DRESS</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
@@ -15,8 +15,17 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      <a class="site-header__logo" href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 24px;">
+        <span style="font-size: 32px; line-height: 1;" aria-hidden="true">👗</span>
+        <span>DRESS</span>
+      </a>
+      
+      <div style="display: flex; gap: 8px; margin-left: auto;">
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          ❤️ <span id="favorites-count" class="favorites-count">0</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -27,13 +36,13 @@
             <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
           </li>
           <li class="site-nav__item">
+            <a class="site-nav__link" href="delivery.html">Доставка</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="about.html">О нас</a>
+          </li>
+          <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
@@ -52,8 +61,7 @@
   <section class="section">
     <h1>Каталог товаров</h1>
     <p>
-      На этой странице представлен учебный каталог товаров.
-      В дальнейшем здесь будут добавлены фильтры, сортировка и более подробные карточки.
+      На этой странице представлен каталог стильной одежды от DRESS.
     </p>
   </section>
 
@@ -111,6 +119,7 @@
 
         <!-- 1. Топ (в наличии) -->
         <article class="product-card" data-title="Топ" data-instock="true">
+          <button class="fav-toggle" data-id="Топ" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/топ.png"
@@ -131,6 +140,7 @@
 
         <!-- 2. Юбка (НЕТ в наличии) -->
         <article class="product-card" data-title="Юбка" data-instock="false">
+          <button class="fav-toggle" data-id="Юбка" type="button" aria-label="Добавить в избранное">🤍</button>
           <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
             <img
@@ -152,6 +162,7 @@
 
         <!-- 3. Джинсы (в наличии) -->
         <article class="product-card" data-title="Джинсы" data-instock="true">
+          <button class="fav-toggle" data-id="Джинсы" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/джинсы.png"
@@ -170,12 +181,14 @@
               <span style="text-decoration: line-through; color: var(--color-muted); font-size: 14px;">4000 руб.</span>
               <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
             </p>
-            <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>
+            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
           </div>
         </article>
 
         <!-- 4. Шорты (в наличии) -->
         <article class="product-card" data-title="Шорты" data-instock="true">
+          <button class="fav-toggle" data-id="Шорты" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/шорты.png"
@@ -196,6 +209,7 @@
 
         <!-- 5. Носки (в наличии) -->
         <article class="product-card" data-title="Носки" data-instock="true">
+          <button class="fav-toggle" data-id="Носки" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/носки.png"
@@ -216,6 +230,7 @@
 
         <!-- 6. Рубашка (в наличии) -->
         <article class="product-card" data-title="Рубашка" data-instock="true">
+          <button class="fav-toggle" data-id="Рубашка" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/рубашка.png"
@@ -236,6 +251,7 @@
 
         <!-- 7. Лонгслив (в наличии) -->
         <article class="product-card" data-title="Лонгслив" data-instock="true">
+          <button class="fav-toggle" data-id="Лонгслив" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/лонгслив.png"
@@ -256,6 +272,7 @@
 
         <!-- 8. Кардиган (в наличии) -->
         <article class="product-card" data-title="Кардиган" data-instock="true">
+          <button class="fav-toggle" data-id="Кардиган" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
               src="images/кардиган.png"
@@ -276,6 +293,7 @@
 
         <!-- 9. Футболка (НЕТ в наличии) -->
         <article class="product-card" data-title="Футболка" data-instock="false">
+          <button class="fav-toggle" data-id="Футболка" type="button" aria-label="Добавить в избранное">🤍</button>
           <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
             <img
@@ -299,9 +317,54 @@
   </section>
 </main>
 
-  <footer>
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  <footer style="background-color: #222; color: #eee; padding: 40px 20px; border-top: 4px solid var(--color-primary); margin-top: 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+      
+      <div style="flex: 1; min-width: 250px;">
+        <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 15px;">
+          <span style="font-size: 28px;">👗</span>
+          <span style="font-weight: 700; color: #fff; font-size: 22px; letter-spacing: 1px;">DRESS</span>
+        </a>
+        <p style="color: #aaa; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">
+          Уютный магазин стильной и качественной одежды. Мы помогаем вам выглядеть идеально каждый день.
+        </p>
+        <div style="color: #777; font-size: 12px;">
+          &copy; 2026 DRESS. Все права защищены.
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: 150px;">
+        <h4 style="color: var(--color-primary); margin-bottom: 15px; font-size: 18px;">Навигация</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="index.html" style="color: #ccc; text-decoration: none;">Главная</a></li>
+          <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
+          <li><a href="product.html" style="color: #ccc; text-decoration: none;">Товар дня</a></li>
+          <li><a href="delivery.html" style="color: #ccc; text-decoration: none;">Доставка</a></li>
+          <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
+        </ul>
+      </div>
+
+      <div style="flex: 1; min-width: 250px;">
+        <h4 style="color: var(--color-primary); margin-bottom: 15px; font-size: 18px;">Контакты</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; color: #aaa; font-size: 14px; line-height: 2;">
+          <li>📍 <strong>Адрес:</strong> г. Москва, ул. Модная, д. 1</li>
+          <li>🕒 <strong>Режим работы:</strong> Ежедневно с 10:00 до 21:00</li>
+          <li>📞 <strong>Телефон:</strong> <a href="tel:+79000000000" style="color: #ccc; text-decoration: none;">+7 (900) 000-00-00</a></li>
+          <li>✉️ <strong>E-mail:</strong> <a href="mailto:info@dress-shop.ru" style="color: #ccc; text-decoration: none;">info@dress-shop.ru</a></li>
+          <li>✈️ <strong>Telegram:</strong> <a href="#" style="color: var(--color-primary); text-decoration: none;">@dress_shop</a></li>
+        </ul>
+      </div>
+      
+    </div>
   </footer>
+  
+  <div class="favorites-panel" id="favorites-panel">
+    <div class="favorites-panel__header">
+      <h3>Избранное</h3>
+      <button class="favorites-panel__close" id="close-favorites" aria-label="Закрыть">×</button>
+    </div>
+    <ul class="favorites-panel__list" id="favorites-list">
+    </ul>
+  </div>
 </body>
 </html>

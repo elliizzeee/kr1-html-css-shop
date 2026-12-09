@@ -196,3 +196,138 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// 6. ВИДЖЕТ ЧАТА
+document.addEventListener('DOMContentLoaded', () => {
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatWindow = document.getElementById('chat-window');
+  const chatClose = document.getElementById('chat-close');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const chatMessages = document.getElementById('chat-messages');
+
+  if (chatToggle && chatWindow) {
+    chatToggle.addEventListener('click', () => {
+      chatWindow.classList.toggle('chat-widget__window--open');
+    });
+
+    if (chatClose) {
+      chatClose.addEventListener('click', () => {
+        chatWindow.classList.remove('chat-widget__window--open');
+      });
+    }
+
+    if (chatForm) {
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'chat-widget__message chat-widget__message--user';
+        userMsg.textContent = text; // Безопасный вывод
+        chatMessages.appendChild(userMsg);
+        
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        setTimeout(() => {
+          const botMsg = document.createElement('div');
+          botMsg.className = 'chat-widget__message chat-widget__message--bot';
+          botMsg.textContent = 'Спасибо за ваш вопрос! Менеджер скоро ответит вам.';
+          chatMessages.appendChild(botMsg);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1000);
+      });
+    }
+  }
+});
+
+// ==========================================
+// 7. ИЗБРАННОЕ (Локальное хранилище)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  const favPanel = document.getElementById('favorites-panel');
+  const favBtn = document.getElementById('favorites-btn');
+  const closeFavBtn = document.getElementById('close-favorites');
+  const favList = document.getElementById('favorites-list');
+  const favCount = document.getElementById('favorites-count');
+  const favToggles = document.querySelectorAll('.fav-toggle');
+
+  if (!favPanel || !favBtn) return;
+
+  // Загружаем избранное из localStorage или создаем пустой массив
+  let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+
+  // Функция обновления панели
+  function renderFavorites() {
+    favCount.textContent = favorites.length;
+    favList.innerHTML = '';
+
+    if (favorites.length === 0) {
+      favList.innerHTML = '<li style="color: var(--color-muted);">Пока пусто...</li>';
+      return;
+    }
+
+    favorites.forEach(item => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${item}</span>
+        <button class="remove-fav" data-id="${item}" style="background:none; border:none; cursor:pointer; color:var(--color-danger); font-size:18px;">×</button>
+      `;
+      favList.appendChild(li);
+    });
+
+    // Обработчики для кнопок удаления из панели
+    document.querySelectorAll('.remove-fav').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = e.target.dataset.id;
+        favorites = favorites.filter(f => f !== id);
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        updateHearts();
+        renderFavorites();
+      });
+    });
+  }
+
+  // Функция обновления сердечек на карточках
+  function updateHearts() {
+    favToggles.forEach(toggle => {
+      const id = toggle.dataset.id;
+      if (favorites.includes(id)) {
+        toggle.textContent = '❤️';
+      } else {
+        toggle.textContent = '🤍';
+      }
+    });
+  }
+
+  // Клик по сердечку на карточке
+  favToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const id = toggle.dataset.id;
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+      updateHearts();
+      renderFavorites();
+    });
+  });
+
+  // Открытие/закрытие панели
+  favBtn.addEventListener('click', () => {
+    favPanel.classList.add('favorites-panel--open');
+  });
+
+  closeFavBtn.addEventListener('click', () => {
+    favPanel.classList.remove('favorites-panel--open');
+  });
+
+  // Инициализация
+  updateHearts();
+  renderFavorites();
+});

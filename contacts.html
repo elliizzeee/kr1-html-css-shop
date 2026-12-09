@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контактная информация учебного интернет-магазина.">
-  <title>Контакты – Учебный интернет-магазин</title>
+  <meta name="description" content="Контактная информация DRESS.">
+  <title>Контакты – DRESS</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
@@ -12,10 +12,17 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">ShopProject</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      <a class="site-header__logo" href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 24px;">
+        <span style="font-size: 32px; line-height: 1;" aria-hidden="true">👗</span>
+        <span>DRESS</span>
+      </a>
+      
+      <div style="display: flex; gap: 8px; margin-left: auto;">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
@@ -26,16 +33,13 @@
             <a class="site-nav__link" href="catalog.html">Каталог</a>
           </li>
           <li class="site-nav__item">
+            <a class="site-nav__link" href="delivery.html">Доставка</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="about.html">О нас</a>
+          </li>
+          <li class="site-nav__item">
             <a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -51,13 +55,29 @@
     <section class="section">
       <h1>Контакты</h1>
       <p>
-        Здесь размещается контактная информация учебного интернет-магазина.
+        Здесь размещается контактная информация магазина DRESS.
       </p>
       <ul>
         <li>Телефон: +7 (900) 000-00-00</li>
-        <li>E-mail: info@example.com</li>
-        <li>Адрес: г. Москва, учебный проект</li>
+        <li>E-mail: info@dress-shop.ru</li>
+        <li>Адрес: г. Москва, ул. Модная, д. 1</li>
       </ul>
+    </section>
+
+    <!-- КАРТА (добавлена сюда) -->
+    <section class="section" id="map">
+      <h2>Мы на карте</h2>
+      <div style="width: 100%; height: 400px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); margin-top: 16px;">
+        <iframe 
+          src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&z=14&pt=37.617635,55.755814,pm2rdm" 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          allowfullscreen="true"
+          style="border: none;"
+          title="Карта расположения магазина DRESS">
+        </iframe>
+      </div>
     </section>
 
     <section class="section" id="feedback">
@@ -65,13 +85,57 @@
       <p>
         Для отправки заявки используйте форму в модальном окне на главной странице.
       </p>
-      <a class="button" href="index.html#contacts">Перейти к форме</a>
+      <a class="button button--primary" href="index.html#contacts" style="margin-top: 16px; display: inline-block; padding: 12px 24px; font-size: 16px; font-weight: bold;">Перейти к форме</a>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  <footer style="background-color: #222; color: #eee; padding: 40px 20px; border-top: 4px solid var(--color-primary); margin-top: 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+      
+      <div style="flex: 1; min-width: 250px;">
+        <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 15px;">
+          <span style="font-size: 28px;">👗</span>
+          <span style="font-weight: 700; color: #fff; font-size: 22px; letter-spacing: 1px;">DRESS</span>
+        </a>
+        <p style="color: #aaa; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">
+          Уютный магазин стильной и качественной одежды. Мы помогаем вам выглядеть идеально каждый день.
+        </p>
+        <div style="color: #777; font-size: 12px;">
+          &copy; 2026 DRESS. Все права защищены.
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: 150px;">
+        <h4 style="color: var(--color-primary); margin-bottom: 15px; font-size: 18px;">Навигация</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
+          <li><a href="index.html" style="color: #ccc; text-decoration: none;">Главная</a></li>
+          <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
+          <li><a href="product.html" style="color: #ccc; text-decoration: none;">Товар дня</a></li>
+          <li><a href="delivery.html" style="color: #ccc; text-decoration: none;">Доставка</a></li>
+          <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
+        </ul>
+      </div>
+
+      <div style="flex: 1; min-width: 250px;">
+        <h4 style="color: var(--color-primary); margin-bottom: 15px; font-size: 18px;">Контакты</h4>
+        <ul style="list-style: none; padding: 0; margin: 0; color: #aaa; font-size: 14px; line-height: 2;">
+          <li>📍 <strong>Адрес:</strong> г. Москва, ул. Модная, д. 1</li>
+          <li>🕒 <strong>Режим работы:</strong> Ежедневно с 10:00 до 21:00</li>
+          <li>📞 <strong>Телефон:</strong> <a href="tel:+79000000000" style="color: #ccc; text-decoration: none;">+7 (900) 000-00-00</a></li>
+          <li>✉️ <strong>E-mail:</strong> <a href="mailto:info@dress-shop.ru" style="color: #ccc; text-decoration: none;">info@dress-shop.ru</a></li>
+          <li>✈️ <strong>Telegram:</strong> <a href="#" style="color: var(--color-primary); text-decoration: none;">@dress_shop</a></li>
+        </ul>
+      </div>
+      
+    </div>
   </footer>
+  
+  <div class="favorites-panel" id="favorites-panel">
+    <div class="favorites-panel__header">
+      <h3>Избранное</h3>
+      <button class="favorites-panel__close" id="close-favorites" aria-label="Закрыть">×</button>
+    </div>
+    <ul class="favorites-panel__list" id="favorites-list"></ul>
+  </div>
 </body>
 </html>
