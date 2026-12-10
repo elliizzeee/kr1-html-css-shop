@@ -21,10 +21,8 @@
       </a>
       
       <div style="display: flex; gap: 8px; margin-left: auto;">
-        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
-          ❤️ <span id="favorites-count" class="favorites-count">0</span>
-        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">❤️ <span id="favorites-count" class="favorites-count">0</span></button>
       </div>
 
       <nav class="site-nav" aria-label="Основная навигация">
@@ -36,6 +34,9 @@
             <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
           </li>
           <li class="site-nav__item">
+            <a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
+          </li>
+          <li class="site-nav__item">
             <a class="site-nav__link" href="delivery.html">Доставка</a>
           </li>
           <li class="site-nav__item">
@@ -43,9 +44,6 @@
           </li>
           <li class="site-nav__item">
             <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
           </li>
         </ul>
       </nav>
@@ -99,6 +97,49 @@
           <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
         </fieldset>
 
+        <fieldset>
+          <legend>Вид ткани</legend>
+
+          <label>
+            <input type="checkbox" class="fabric-filter" value="хлопок">
+            Хлопок
+          </label>
+          <label>
+            <input type="checkbox" class="fabric-filter" value="лен">
+            Лен
+          </label>
+          <label>
+            <input type="checkbox" class="fabric-filter" value="шерсть">
+            Шерсть
+          </label>
+          <label>
+            <input type="checkbox" class="fabric-filter" value="деним">
+            Деним
+          </label>
+          <label>
+            <input type="checkbox" class="fabric-filter" value="трикотаж">
+            Трикотаж
+          </label>
+          <label>
+            <input type="checkbox" class="fabric-filter" value="полиэстер">
+            Полиэстер
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Наличие</legend>
+
+          <label>
+            <input type="checkbox" id="instock-checkbox">
+            Только в наличии
+          </label>
+
+          <label>
+            <input type="checkbox" id="discount-checkbox">
+            Со скидкой
+          </label>
+        </fieldset>
+
         <button class="button button--primary" type="submit">Применить</button>
       </form>
     </aside>
@@ -106,19 +147,74 @@
     <section class="catalog-products">
       <h2>Список товаров</h2>
 
-      <!-- Блок поиска и фильтра наличия -->
+      <!-- Поиск и сортировка -->
       <div class="catalog-controls" style="margin-bottom: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px; background-color: var(--color-surface); border-radius: var(--radius-md);">
         <input type="text" id="search-input" placeholder="Поиск по названию..." style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px; flex-grow: 1; min-width: 200px;">
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold;">
-          <input type="checkbox" id="instock-checkbox">
-          Только в наличии
-        </label>
+
+        <label for="sort-price" style="font-weight: bold;">Сортировка:</label>
+        <select id="sort-price" style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
+          <option value="default">По умолчанию</option>
+          <option value="asc">Цена: по возрастанию</option>
+          <option value="desc">Цена: по убыванию</option>
+        </select>
+      </div>
+            <!-- Скелетон-загрузка -->
+      <div class="products-skeleton" id="products-skeleton">
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--image"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text short"></div>
+          <div class="skeleton skeleton--price"></div>
+          <div class="skeleton skeleton--button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--image"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text short"></div>
+          <div class="skeleton skeleton--price"></div>
+          <div class="skeleton skeleton--button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--image"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text short"></div>
+          <div class="skeleton skeleton--price"></div>
+          <div class="skeleton skeleton--button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--image"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text short"></div>
+          <div class="skeleton skeleton--price"></div>
+          <div class="skeleton skeleton--button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--image"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text short"></div>
+          <div class="skeleton skeleton--price"></div>
+          <div class="skeleton skeleton--button"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton--image"></div>
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text short"></div>
+          <div class="skeleton skeleton--price"></div>
+          <div class="skeleton skeleton--button"></div>
+        </div>
       </div>
 
-      <div class="products-grid">
+      <!-- Реальная сетка (скрыта до загрузки) -->
+      <div class="products-grid is-loading" id="products-grid">
 
         <!-- 1. Топ (в наличии) -->
-        <article class="product-card" data-title="Топ" data-instock="true">
+        <article class="product-card" data-title="Топ" data-instock="true" data-price="999" data-fabric="хлопок">
           <button class="fav-toggle" data-id="Топ" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -134,12 +230,20 @@
             <h3 class="product-card__title">Топ</h3>
             <p class="product-card__description">Удобный топ для повседневной носки.</p>
             <p class="product-card__price">Цена: 999 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-top.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Топ" 
+                      data-price="999" 
+                      data-image="images/топ.png" 
+                      data-link="product-top.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 2. Юбка (НЕТ в наличии) -->
-        <article class="product-card" data-title="Юбка" data-instock="false">
+        <article class="product-card" data-title="Юбка" data-instock="false" data-price="1500" data-fabric="лен">
           <button class="fav-toggle" data-id="Юбка" type="button" aria-label="Добавить в избранное">🤍</button>
           <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
@@ -156,12 +260,20 @@
             <h3 class="product-card__title">Юбка</h3>
             <p class="product-card__description">Летняя юбка свободного кроя.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-skirt.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Юбка" 
+                      data-price="1500" 
+                      data-image="images/юбка.png" 
+                      data-link="product-skirt.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
-        <!-- 3. Джинсы (в наличии) -->
-        <article class="product-card" data-title="Джинсы" data-instock="true">
+        <!-- 3. Джинсы (в наличии, со скидкой) -->
+        <article class="product-card" data-title="Джинсы" data-instock="true" data-price="3600" data-fabric="деним" data-discount="true">
           <button class="fav-toggle" data-id="Джинсы" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -182,12 +294,20 @@
               <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
             </p>
             <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-jeans.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Джинсы" 
+                      data-price="3600" 
+                      data-image="images/джинсы.png" 
+                      data-link="product-jeans.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 4. Шорты (в наличии) -->
-        <article class="product-card" data-title="Шорты" data-instock="true">
+        <article class="product-card" data-title="Шорты" data-instock="true" data-price="1500" data-fabric="полиэстер">
           <button class="fav-toggle" data-id="Шорты" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -203,12 +323,20 @@
             <h3 class="product-card__title">Шорты</h3>
             <p class="product-card__description">Спортивные шорты.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-shorts.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Шорты" 
+                      data-price="1500" 
+                      data-image="images/шорты.png" 
+                      data-link="product-shorts.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 5. Носки (в наличии) -->
-        <article class="product-card" data-title="Носки" data-instock="true">
+        <article class="product-card" data-title="Носки" data-instock="true" data-price="500" data-fabric="хлопок">
           <button class="fav-toggle" data-id="Носки" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -224,12 +352,20 @@
             <h3 class="product-card__title">Носки</h3>
             <p class="product-card__description">Хлопковые носки (3 пары).</p>
             <p class="product-card__price">Цена: 500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-socks.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Носки" 
+                      data-price="500" 
+                      data-image="images/носки.png" 
+                      data-link="product-socks.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 6. Рубашка (в наличии) -->
-        <article class="product-card" data-title="Рубашка" data-instock="true">
+        <article class="product-card" data-title="Рубашка" data-instock="true" data-price="3500" data-fabric="хлопок">
           <button class="fav-toggle" data-id="Рубашка" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -245,12 +381,20 @@
             <h3 class="product-card__title">Рубашка</h3>
             <p class="product-card__description">Классическая рубашка.</p>
             <p class="product-card__price">Цена: 3500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-shirt.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Рубашка" 
+                      data-price="3500" 
+                      data-image="images/рубашка.png" 
+                      data-link="product-shirt.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 7. Лонгслив (в наличии) -->
-        <article class="product-card" data-title="Лонгслив" data-instock="true">
+        <article class="product-card" data-title="Лонгслив" data-instock="true" data-price="2300" data-fabric="хлопок">
           <button class="fav-toggle" data-id="Лонгслив" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -266,12 +410,20 @@
             <h3 class="product-card__title">Лонгслив</h3>
             <p class="product-card__description">Лонгслив с длинным рукавом.</p>
             <p class="product-card__price">Цена: 2300 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-longsleeve.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Лонгслив" 
+                      data-price="2300" 
+                      data-image="images/лонгслив.png" 
+                      data-link="product-longsleeve.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 8. Кардиган (в наличии) -->
-        <article class="product-card" data-title="Кардиган" data-instock="true">
+        <article class="product-card" data-title="Кардиган" data-instock="true" data-price="3000" data-fabric="шерсть">
           <button class="fav-toggle" data-id="Кардиган" type="button" aria-label="Добавить в избранное">🤍</button>
           <div class="product-card__image-wrapper">
             <img
@@ -287,12 +439,20 @@
             <h3 class="product-card__title">Кардиган</h3>
             <p class="product-card__description">Теплый вязаный кардиган.</p>
             <p class="product-card__price">Цена: 3000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-cardigan.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Кардиган" 
+                      data-price="3000" 
+                      data-image="images/кардиган.png" 
+                      data-link="product-cardigan.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
         <!-- 9. Футболка (НЕТ в наличии) -->
-        <article class="product-card" data-title="Футболка" data-instock="false">
+        <article class="product-card" data-title="Футболка" data-instock="false" data-price="1400" data-fabric="хлопок">
           <button class="fav-toggle" data-id="Футболка" type="button" aria-label="Добавить в избранное">🤍</button>
           <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
@@ -309,7 +469,15 @@
             <h3 class="product-card__title">Футболка</h3>
             <p class="product-card__description">Базовая футболка.</p>
             <p class="product-card__price">Цена: 1400 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее</a>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+              <a class="button button--primary product-card__button" href="product-tshirt.html">Подробнее</a>
+              <button class="button button--secondary cart-add" 
+                      data-name="Футболка" 
+                      data-price="1400" 
+                      data-image="images/футболка.png" 
+                      data-link="product-tshirt.html" 
+                      type="button">В корзину</button>
+            </div>
           </div>
         </article>
       </div>
@@ -338,6 +506,7 @@
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
           <li><a href="index.html" style="color: #ccc; text-decoration: none;">Главная</a></li>
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
+          <li><a href="cart.html" style="color: #ccc; text-decoration: none;">Корзина</a></li>
           <li><a href="product.html" style="color: #ccc; text-decoration: none;">Товар дня</a></li>
           <li><a href="delivery.html" style="color: #ccc; text-decoration: none;">Доставка</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
@@ -363,8 +532,7 @@
       <h3>Избранное</h3>
       <button class="favorites-panel__close" id="close-favorites" aria-label="Закрыть">×</button>
     </div>
-    <ul class="favorites-panel__list" id="favorites-list">
-    </ul>
+    <ul class="favorites-panel__list" id="favorites-list"></ul>
   </div>
 </body>
 </html>

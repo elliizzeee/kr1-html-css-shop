@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Карточка товара: Топ от DRESS.">
+  <title>Топ – DRESS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 24px;">
+        <span style="font-size: 32px; line-height: 1;" aria-hidden="true">👗</span>
+        <span>DRESS</span>
+      </a>
+      
+      <div style="display: flex; gap: 8px; margin-left: auto;">
+        <!-- Оставили только кнопку темы -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
+      </div>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="delivery.html">Доставка</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="about.html">О нас</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current">Топ</span>
+    </nav>
+
+    <section class="section product-detail">
+      <div class="product-detail__media">
+        <div class="product-card__image-wrapper" style="height: 300px; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+          <img src="images/топ.png" alt="Топ" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+      </div>
+      <div class="product-detail__info">
+        <h1 class="product-detail__title">Топ</h1>
+        <p class="product-detail__description">Удобный и стильный топ для повседневной носки. Отлично сочетается с джинсами и юбками.</p>
+        <p class="product-detail__price">Цена: 999 руб.</p>
+        <div style="margin-bottom: 16px;">
+          <label for="size-select" style="font-weight: bold; margin-right: 8px;">Размер:</label>
+          <select id="size-select" class="size-select" style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="button button--secondary cart-add" data-name="Название" data-price="Цена" data-image="images/файл.png" data-link="product-файл.html" type="button" style="padding: 12px 24px; width: 100%; max-width: 250px;">Добавить в корзину</button>
+          <button class="fav-toggle" data-id="Топ" type="button" aria-label="Добавить в избранное">🤍</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Характеристики товара</h2>
+      <div class="table-wrapper">
+        <table class="specs-table">
+          <caption>Основные характеристики</caption>
+          <thead><tr><th>Параметр</th><th>Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Бренд</td><td>DRESS</td></tr>
+            <tr><td>Страна производства</td><td>Россия</td></tr>
+            <tr><td>Состав</td><td>95% хлопок, 5% эластан</td></tr>
+            <tr><td>Тип ткани</td><td>Трикотаж</td></tr>
+            <tr><td>Покрой</td><td>Приталенный</td></tr>
+            <tr><td>Длина</td><td>Укороченная</td></tr>
+            <tr><td>Сезон</td><td>Лето / Весна</td></tr>
+            <tr><td>Цвет</td><td>Белый</td></tr>
+            <tr><td>Уход</td><td>Машинная стирка при 30°</td></tr>
+            <tr><td>Артикул</td><td>TP-001</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Размерная сетка</h2>
+      <div class="table-wrapper">
+        <table class="specs-table">
+          <caption>Таблица размеров (Топ)</caption>
+          <thead><tr><th>Размер</th><th>Грудь (см)</th><th>Талия (см)</th><th>Длина (см)</th></tr></thead>
+          <tbody>
+            <tr><td>XS (40-42)</td><td>80-84</td><td>60-64</td><td>45</td></tr>
+            <tr><td>S (42-44)</td><td>84-88</td><td>64-68</td><td>46</td></tr>
+            <tr><td>M (46-48)</td><td>88-92</td><td>68-72</td><td>47</td></tr>
+            <tr><td>L (50-52)</td><td>92-96</td><td>72-76</td><td>48</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Отзывы покупателей</h2>
+      <div class="reviews-list">
+        <article class="review">
+          <h3 class="review__author">Ольга</h3>
+          <p class="review__rating">★★★★★</p>
+          <p class="review__text">Очень мягкий и приятный к телу. Сидит идеально!</p>
+          <p class="review__date">12 ноября 2026</p>
+        </article>
+        <article class="review">
+          <h3 class="review__author">Дарья</h3>
+          <p class="review__rating">★★★★☆</p>
+          <p class="review__text">Хороший топ, но цвет немного отличается от фото (чуть светлее).</p>
+          <p class="review__date">3 ноября 2026</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background-color: #222; color: #eee; padding: 40px 20px; border-top: 4px solid var(--color-primary); margin-top: 40px;">
+    <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
+      <p style="color: #aaa; font-size: 14px;">&copy; 2026 DRESS. Все права защищены.</p>
+    </div>
+  </footer>
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх">Наверх</button>
+  <div class="favorites-panel" id="cart-panel">
+    <div class="favorites-panel__header"><h3>Корзина</h3><button class="favorites-panel__close" id="close-cart" aria-label="Закрыть">×</button></div>
+    <ul class="favorites-panel__list" id="cart-list"></ul>
+    <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--color-border);">
+      <p style="font-weight: bold; font-size: 18px; margin-bottom: 16px;">Итого: <span id="cart-total">0</span> руб.</p>
+      <button class="button button--primary" style="width: 100%;" id="checkout-btn">Оформить заказ</button>
+    </div>
+  </div>
+</body>
+</html>

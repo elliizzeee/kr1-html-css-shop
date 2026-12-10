@@ -3,19 +3,21 @@
    =================================== */
 
 :root {
-  /* Основные цвета проекта */
-  --color-bg: #ffffff;
-  --color-text: #222222;
-  --color-muted: #666666;
-  --color-primary: #0057b8;
-  --color-primary-dark: #003f86;
-  --color-border: #dddddd;
-  --color-surface: #f7f7f7;
-  --color-surface-accent: #eef5ff;
-  --color-danger: #b00020;
-  --color-success: #168a2f;
-  --color-success-bg: #eefaf0;
+  /* Основные цвета проекта — пастельно-зелёная гамма */
+  --color-bg: #ffffff;                 /* белый фон */
+  --color-text: #2f3a33;               /* тёмно-зелёно-серый текст */
+  --color-muted: #6b7a6f;              /* приглушённый зелёно-серый */
+  --color-primary: #8fae9b;            /* пастельно-зелёный (акцент) */
+  --color-primary-dark: #6f9180;       /* темнее для hover */
+  --color-border: #e3e0d8;             /* тёплый бежевый бордер */
+  --color-surface: #f5f3ec;            /* светло-бежевая поверхность */
+  --color-surface-accent: #e8efe9;     /* очень светлый зелёный акцент */
+  --color-danger: #b05a4a;             /* приглушённый терракотовый */
+  --color-success: #5f8f6e;            /* зелёный успех */
+  --color-success-bg: #eaf3ec;         /* фон успеха */
   --color-white: #ffffff;
+  --color-beige: #e3dccb;              /* дополнительный бежевый */
+  --color-beige-dark: #cfc6b0;         /* тёмный бежевый */
 
   /* Отступы */
   --space-xs: 4px;
@@ -37,49 +39,29 @@
    2. Базовые стили
    =================================== */
 
-/*
-  Универсальное правило для всех элементов.
-  border-box делает расчёт размеров более понятным:
-  width включает content, padding и border.
-*/
 * {
   box-sizing: border-box;
 }
 
-/*
-  Убираем стандартный внешний отступ браузера у body.
-  Без этого вокруг страницы может появиться белая рамка.
-*/
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/*
-  Задаём внутренние отступы для основных областей страницы.
-  Это делает содержимое визуально отделённым от краёв окна браузера.
-*/
 header,
 main,
 footer {
   padding: var(--space-lg);
 }
 
-/*
-  Оформляем шапку страницы.
-  Пока используется простой светло-серый фон.
-*/
 header {
   background-color: var(--color-surface);
 }
 
-/*
-  Оформляем подвал страницы тем же фоном,
-  чтобы визуально отделить его от основного содержимого.
-*/
 footer {
   background-color: var(--color-surface);
 }
@@ -88,26 +70,18 @@ footer {
    3. Общие элементы интерфейса
    =================================== */
 
-/*
-  Базовый цвет ссылок и их состояния.
-*/
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 a:hover {
-  color: var(--color-primary-dark);
+  color: var(--color-primary);
 }
 
 a:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
-
-
-/* 
-   Кнопки 
-*/
 
 .button {
   display: inline-block;
@@ -129,7 +103,7 @@ a:focus-visible {
 }
 
 .button--secondary {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   background-color: transparent;
   border: 1px solid var(--color-primary);
 }
@@ -154,25 +128,18 @@ a:focus-visible {
    4. Компоненты страницы
    =================================== */
 
-/*
-  Ограничиваем ширину содержимого шапки,
-  чтобы оно не растягивалось слишком сильно на широких экранах.
-*/
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
-/*
-  Оформляем текстовый логотип.
-*/
+
 .site-header__inner {
   max-width: var(--container-width);
   margin: 0 auto;
   padding: var(--space-lg);
-  
-  /* Новые правила для выравнивания */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -184,9 +151,11 @@ a:focus-visible {
   color: var(--color-text);
   text-decoration: none;
 }
-/*
-  Убираем стандартные отступы и маркеры списка навигации.
-*/
+
+.site-header__logo:hover {
+  color: var(--color-primary-dark);
+}
+
 .site-nav__list {
   display: flex;
   flex-wrap: wrap;
@@ -198,36 +167,23 @@ a:focus-visible {
   list-style: none;
 }
 
-/*
-  Добавляем расстояние между пунктами меню.
-*/
 .site-nav__item {
   margin-bottom: 0;
 }
-/*
-  Оформляем ссылки меню.
-*/
+
 .site-nav__link {
   display: inline-block;
   padding: var(--space-sm) var(--space-md);
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: none;
   border-radius: var(--radius-sm);
 }
 
-
-/*
-  При наведении мыши меняем цвет и подчёркиваем ссылку.
-*/
 .site-nav__link:hover {
   color: var(--color-white);
   background-color: var(--color-primary);
 }
 
-
-/*
-  Видимый фокус для клавиатурной навигации.
-*/
 .site-nav__link:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
@@ -237,10 +193,7 @@ a:focus-visible {
   color: var(--color-white);
   background-color: var(--color-primary);
 }
-/*
-  Hero-блок — первый крупный блок страницы.
-  Он визуально отделяется от остальных разделов фоном и отступами.
-*/
+
 .hero {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -249,28 +202,18 @@ a:focus-visible {
   border-radius: var(--radius-lg);
 }
 
-/*
-  Общий класс для разделов страницы.
-*/
 .section {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
 }
 
-/*
-  Убираем лишний верхний отступ у заголовков разделов.
-*/
 .section h2 {
   margin-top: 0;
 }
 
-/*
-  Карточка товара — самостоятельный блок.
-  На следующих занятиях карточки будут доработаны и выстроены в сетку.
-*/
-/* 
-   Карточка товар
-    */
+/* ===================================
+   Карточка товара
+   =================================== */
 
 .product-card {
   position: relative;
@@ -281,21 +224,14 @@ a:focus-visible {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
-  
-  /* Плавная анимация для всех изменений */
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-/* Эффект при наведении курсора */
-.product-card:hover {
-  border-color: var(--color-primary); /* Подсветка рамки */
-  transform: translateY(-8px); /* Карточка приподнимается вверх */
-  box-shadow: 0 12px 24px rgba(0, 87, 184, 0.15); /* Красивая синяя тень */
-  z-index: 10; /* Чтобы карточка была поверх соседних */
 }
 
 .product-card:hover {
   border-color: var(--color-primary);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(143, 174, 155, 0.25);
+  z-index: 10;
 }
 
 .product-card--featured {
@@ -332,36 +268,35 @@ a:focus-visible {
 
 .product-card__image-wrapper {
   width: 100%;
-  height: 200px; 
-  background-color: #f2f2f2; 
+  height: 200px;
+  background-color: var(--color-surface);
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden; /* Обрезает все, что вылезает за пределы */
+  overflow: hidden;
 }
 
 .product-card__image {
-  width: 120px !important; /* Жестко фиксируем ширину */
-  height: 120px !important; /* Жестко фиксируем высоту */
-  object-fit: contain; /* Сохраняет пропорции, не растягивает */
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
 }
+
 .product-card__emoji {
-  font-size: 90px; /* Было 64px, стало 90px */
+  font-size: 90px;
   line-height: 1;
   user-select: none;
 }
 
-/* Обертка контента (чтобы кнопка была внизу) */
 .product-card__content {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
-/*
-  Дополнительный информационный блок.
-*/
+
 .aside-info {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -374,20 +309,14 @@ a:focus-visible {
    5. Форма и модальное окно
    =================================== */
 
-/*
-  Модальное окно.
-  Элемент dialog сам умеет открываться поверх страницы.
-*/
 .order-dialog {
   width: min(100% - 32px, 560px);
   padding: var(--space-lg);
   border: none;
   border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
 }
 
-/*
-  Затемнение фона за модальным окном.
-*/
 .order-dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.5);
 }
@@ -395,13 +324,6 @@ a:focus-visible {
 .order-dialog__title {
   margin-top: 0;
 }
-/*
-  Поле формы.
-  Каждый блок получает нижний отступ.
-*/
-/* 
-   Форма заявки 
-    */
 
 .order-form__field {
   margin-bottom: var(--space-md);
@@ -420,6 +342,8 @@ a:focus-visible {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font: inherit;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .order-form__input:hover,
@@ -443,6 +367,7 @@ a:focus-visible {
 
 .order-form__checkbox {
   width: auto;
+  accent-color: var(--color-primary);
 }
 
 .order-form__actions {
@@ -450,9 +375,7 @@ a:focus-visible {
   gap: var(--space-md);
   margin-top: var(--space-lg);
 }
-/*
-  Сообщение об успешной отправке.
-*/
+
 .success-message {
   max-width: var(--container-width);
   margin: var(--space-lg) auto;
@@ -461,10 +384,9 @@ a:focus-visible {
   background-color: var(--color-success-bg);
 }
 
-
-/* 
-   КР1: Таблица характеристик 
-    */
+/* ===================================
+   Таблица характеристик
+   =================================== */
 
 .specs-table {
   width: 100%;
@@ -494,9 +416,9 @@ a:focus-visible {
   background-color: var(--color-surface);
 }
 
-/* 
-   КР1: Страница товара 
-    */
+/* ===================================
+   Страница товара
+   =================================== */
 
 .product-detail {
   display: grid;
@@ -527,9 +449,9 @@ a:focus-visible {
   }
 }
 
-/* 
-   КР1: Бейдж на карточке 
-    */
+/* ===================================
+   Бейдж на карточке
+   =================================== */
 
 .product-card__badge {
   position: absolute;
@@ -541,29 +463,22 @@ a:focus-visible {
   font-size: 12px;
   font-weight: 700;
   border-radius: var(--radius-sm);
+  z-index: 2;
 }
 
-/*6. Дополнительные элементы (практика 5)
+/* ===================================
+   6. Дополнительные элементы
+   =================================== */
 
-
-/*
-  Плавная прокрутка к якорям.
-*/
 html {
   scroll-behavior: smooth;
 }
 
-/*
-  Подсветка элемента, к которому перешли по якорной ссылке.
-*/
 :target {
   outline: 2px dashed var(--color-primary);
   outline-offset: 4px;
 }
 
-/*
-  Хлебные крошки на внутренних страницах.
-*/
 .breadcrumbs {
   max-width: var(--container-width);
   margin: 0 auto var(--space-md);
@@ -572,7 +487,7 @@ html {
 }
 
 .breadcrumbs__link {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 .breadcrumbs__link + .breadcrumbs__link::before,
@@ -586,6 +501,7 @@ html {
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
 }
+
 .catalog-layout {
   max-width: var(--container-width);
   margin: 0 auto var(--space-xl);
@@ -609,6 +525,7 @@ html {
 .catalog-products {
   grid-area: products;
 }
+
 .filters-form {
   display: grid;
   gap: var(--space-md);
@@ -636,10 +553,17 @@ html {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font: inherit;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
-/* 
-   Кнопка
-    */
+
+.filters-form input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+/* ===================================
+   Кнопка «Наверх»
+   =================================== */
 
 .scroll-top {
   position: fixed;
@@ -667,10 +591,9 @@ html {
   background-color: var(--color-primary-dark);
 }
 
-
-/* 
-   8 Практика
-    */
+/* ===================================
+   Отзывы
+   =================================== */
 
 .reviews-list {
   display: grid;
@@ -693,7 +616,7 @@ html {
 
 .review__rating {
   margin: 0 0 var(--space-sm);
-  color: #f5a623;
+  color: var(--color-warning);
   font-size: 18px;
   letter-spacing: 2px;
 }
@@ -708,6 +631,11 @@ html {
   color: var(--color-muted);
   font-size: 13px;
 }
+
+/* ===================================
+   FAQ
+   =================================== */
+
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -721,16 +649,14 @@ html {
   padding: var(--space-sm) var(--space-md);
 }
 
-/* Стили для вопроса (на что нажимать) */
 .faq-item__question {
   font-weight: 700;
   cursor: pointer;
-  color: var(--color-primary);
-  list-style: none; /* Убирает стандартную стрелочку браузера */
+  color: var(--color-primary-dark);
+  list-style: none;
   position: relative;
 }
 
-/* Добавляем свой плюсик/стрелочку */
 .faq-item__question::after {
   content: "+";
   position: absolute;
@@ -739,38 +665,37 @@ html {
   color: var(--color-text);
 }
 
-/* Меняем плюс на минус, когда открыто */
 .faq-item[open] .faq-item__question::after {
   content: "-";
 }
 
-/* Стили для ответа */
 .faq-item__answer {
   margin-top: var(--space-sm);
   color: var(--color-text);
 }
-
 
 /* ===================================
    Тёмная тема
    =================================== */
 
 body.dark-theme {
-  --color-bg: #121212;
-  --color-text: #e0e0e0;
-  --color-muted: #a0a0a0;
-  --color-surface: #1e1e1e;
-  --color-surface-accent: #1a2332;
-  --color-border: #333333;
+  --color-bg: #1b1f1c;
+  --color-text: #e8e6df;
+  --color-muted: #a3a89f;
+  --color-primary: #8fae9b;
+  --color-primary-dark: #6f9180;
+  --color-surface: #232823;
+  --color-surface-accent: #2a332c;
+  --color-border: #3a403a;
   --color-white: #ffffff;
+  --color-beige: #3a372f;
+  --color-beige-dark: #4a463c;
 }
 
-/* Плавный переход цветов (чтобы было красиво) */
 body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Сама кнопка переключения */
 .theme-toggle {
   background: none;
   border: 1px solid var(--color-border);
@@ -786,14 +711,14 @@ body {
   background-color: var(--color-border);
 }
 
-
 /* ===================================
    Виджет чата
    =================================== */
+
 .chat-widget {
   position: fixed;
   bottom: 24px;
-  right: 135px; /* Сдвинули левее, чтобы не перекрывать кнопку "Наверх" */
+  right: 135px;
   z-index: 300;
   font-family: Arial, sans-serif;
 }
@@ -825,7 +750,7 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  display: none; /* По умолчанию скрыто */
+  display: none;
   flex-direction: column;
   overflow: hidden;
 }
@@ -874,9 +799,9 @@ body {
 }
 
 .chat-widget__message--bot {
-  background-color: #e0e0e0;
+  background-color: var(--color-surface-accent);
   align-self: flex-start;
-  color: #000;
+  color: var(--color-text);
 }
 
 .chat-widget__message--user {
@@ -909,35 +834,37 @@ body {
   cursor: pointer;
 }
 
-/* --- Выравнивание шапки --- */
+/* ===================================
+   Выравнивание шапки
+   =================================== */
+
 .site-nav {
-  flex-grow: 1; /* Меню занимает всё свободное место */
+  flex-grow: 1;
   display: flex;
-  justify-content: center; /* Ссылки в меню по центру */
+  justify-content: center;
 }
 
 .site-nav__list {
-  margin: 0; /* Убираем старый отступ, который ломал выравнивание */
+  margin: 0;
 }
 
 .theme-toggle {
-  margin-left: auto; /* Прижимает кнопку вправо */
-  flex-shrink: 0; /* Кнопка не сжимается */
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
-/* --- Для мобильных экранов --- */
 @media (max-width: 991px) {
   .site-header__inner {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .theme-toggle {
     margin-left: 0;
-    align-self: flex-end; /* На мобилке кнопка будет справа под логотипом */
-    margin-top: -50px; /* Поднимаем к логотипу */
+    align-self: flex-end;
+    margin-top: -50px;
   }
-  
+
   .site-nav {
     width: 100%;
   }
@@ -971,7 +898,6 @@ body {
   font-weight: bold;
 }
 
-/* Кнопка-сердечко на карточке */
 .fav-toggle {
   position: absolute;
   top: 8px;
@@ -988,11 +914,10 @@ body {
   transform: scale(1.2);
 }
 
-/* Панель избранного */
 .favorites-panel {
   position: fixed;
   top: 0;
-  right: -320px; /* Скрыта справа */
+  right: -320px;
   width: 300px;
   height: 100vh;
   background-color: var(--color-bg);
@@ -1046,7 +971,6 @@ body {
   align-items: center;
 }
 
-/* На мобильных устройствах */
 @media (max-width: 400px) {
   .favorites-panel {
     width: 100%;
@@ -1054,3 +978,139 @@ body {
   }
 }
 
+/* ===================================
+   Скелетон-загрузка каталога
+   =================================== */
+
+.products-skeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.skeleton-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 0%,
+    var(--color-surface-accent) 50%,
+    var(--color-surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--image {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--title {
+  width: 60%;
+  height: 20px;
+  margin-top: var(--space-sm);
+}
+
+.skeleton--text {
+  width: 100%;
+  height: 14px;
+}
+
+.skeleton--text.short {
+  width: 75%;
+}
+
+.skeleton--price {
+  width: 40%;
+  height: 20px;
+  margin-top: var(--space-sm);
+}
+
+.skeleton--button {
+  width: 120px;
+  height: 36px;
+  margin-top: var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Реальная сетка скрыта, пока идёт «загрузка» */
+.products-grid.is-loading {
+  display: none;
+}
+
+/* Плавное появление карточек */
+.products-grid.is-ready .product-card {
+  animation: card-fade-in 0.45s ease both;
+}
+
+@keyframes card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* На мобилках скелетон — в одну колонку, на планшете — в две */
+@media (max-width: 767px) {
+  .products-skeleton {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .products-skeleton {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* ===================================
+   Летающая картинка в корзину
+   =================================== */
+
+.fly-clone {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none; /* Чтобы мышка не реагировала на летящий объект */
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  box-shadow: 0 4px 12px rgba(143, 174, 155, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  object-fit: contain;
+  /* Плавная анимация перемещения и сжатия */
+  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.8s ease-in;
+}
+
+/* Прыжок счетчика корзины */
+@keyframes cart-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); color: var(--color-primary); }
+  100% { transform: scale(1); }
+}
+
+.cart-pop {
+  display: inline-block;
+  animation: cart-pop 0.4s ease-out;
+}
