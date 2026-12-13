@@ -1,42 +1,42 @@
 /* ===================================
-   1. Переменные проекта
+   1. Project Variables
    =================================== */
 
 :root {
-  /* Основные цвета проекта — пастельно-зелёная гамма */
-  --color-bg: #ffffff;                 /* белый фон */
-  --color-text: #2f3a33;               /* тёмно-зелёно-серый текст */
-  --color-muted: #6b7a6f;              /* приглушённый зелёно-серый */
-  --color-primary: #8fae9b;            /* пастельно-зелёный (акцент) */
-  --color-primary-dark: #6f9180;       /* темнее для hover */
-  --color-border: #e3e0d8;             /* тёплый бежевый бордер */
-  --color-surface: #f5f3ec;            /* светло-бежевая поверхность */
-  --color-surface-accent: #e8efe9;     /* очень светлый зелёный акцент */
-  --color-danger: #b05a4a;             /* приглушённый терракотовый */
-  --color-success: #5f8f6e;            /* зелёный успех */
-  --color-success-bg: #eaf3ec;         /* фон успеха */
+  /* Main colors — pastel green palette */
+  --color-bg: #ffffff;
+  --color-text: #2f3a33;
+  --color-muted: #6b7a6f;
+  --color-primary: #8fae9b;
+  --color-primary-dark: #6f9180;
+  --color-border: #e3e0d8;
+  --color-surface: #f5f3ec;
+  --color-surface-accent: #e8efe9;
+  --color-danger: #b05a4a;
+  --color-success: #5f8f6e;
+  --color-success-bg: #eaf3ec;
   --color-white: #ffffff;
-  --color-beige: #e3dccb;              /* дополнительный бежевый */
-  --color-beige-dark: #cfc6b0;         /* тёмный бежевый */
+  --color-beige: #e3dccb;
+  --color-beige-dark: #cfc6b0;
 
-  /* Отступы */
+  /* Spacing */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
 
-  /* Скругления */
+  /* Border Radius */
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* Размеры */
+  /* Sizes */
   --container-width: 1100px;
 }
 
 /* ===================================
-   2. Базовые стили
+   2. Base Styles
    =================================== */
 
 * {
@@ -67,7 +67,7 @@ footer {
 }
 
 /* ===================================
-   3. Общие элементы интерфейса
+   3. UI Components
    =================================== */
 
 a {
@@ -125,7 +125,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   4. Компоненты страницы
+   4. Page Components
    =================================== */
 
 .site-header {
@@ -156,6 +156,12 @@ a:focus-visible {
   color: var(--color-primary-dark);
 }
 
+.site-nav {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+
 .site-nav__list {
   display: flex;
   flex-wrap: wrap;
@@ -163,7 +169,7 @@ a:focus-visible {
   align-items: center;
   gap: var(--space-md);
   padding: 0;
-  margin: var(--space-md) 0 0;
+  margin: 0;
   list-style: none;
 }
 
@@ -212,7 +218,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   Карточка товара
+   Product Card
    =================================== */
 
 .product-card {
@@ -306,7 +312,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   5. Форма и модальное окно
+   5. Form and Modal
    =================================== */
 
 .order-dialog {
@@ -385,7 +391,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   Таблица характеристик
+   Specs Table
    =================================== */
 
 .specs-table {
@@ -417,7 +423,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   Страница товара
+   Product Page
    =================================== */
 
 .product-detail {
@@ -450,7 +456,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   Бейдж на карточке
+   Product Card Badge
    =================================== */
 
 .product-card__badge {
@@ -467,7 +473,7 @@ a:focus-visible {
 }
 
 /* ===================================
-   6. Дополнительные элементы
+   6. Additional Elements
    =================================== */
 
 html {
@@ -562,7 +568,7 @@ html {
 }
 
 /* ===================================
-   Кнопка «Наверх»
+   Scroll Top Button
    =================================== */
 
 .scroll-top {
@@ -592,7 +598,7 @@ html {
 }
 
 /* ===================================
-   Отзывы
+   Reviews
    =================================== */
 
 .reviews-list {
@@ -675,7 +681,7 @@ html {
 }
 
 /* ===================================
-   Тёмная тема
+   Dark Theme
    =================================== */
 
 body.dark-theme {
@@ -692,12 +698,23 @@ body.dark-theme {
   --color-beige-dark: #4a463c;
 }
 
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 10px;
+  transition: background 0.2s;
+  color: var(--color-text);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-border);
 }
 
 /* ===================================
-   Виджет чата
+   Chat Widget
    =================================== */
 
 .chat-widget {
@@ -820,7 +837,7 @@ body {
 }
 
 /* ===================================
-   Избранное
+   Favorites
    =================================== */
 
 .favorites-btn {
@@ -928,7 +945,7 @@ body {
 }
 
 /* ===================================
-   Скелетон-загрузка каталога
+   Catalog Skeleton Loading
    =================================== */
 
 .products-skeleton {
@@ -999,12 +1016,10 @@ body {
   100% { background-position: -200% 0; }
 }
 
-/* Реальная сетка скрыта, пока идёт «загрузка» */
 .products-grid.is-loading {
   display: none;
 }
 
-/* Плавное появление карточек */
 .products-grid.is-ready .product-card {
   animation: card-fade-in 0.45s ease both;
 }
@@ -1020,7 +1035,6 @@ body {
   }
 }
 
-/* На мобилках скелетон — в одну колонку, на планшете — в две */
 @media (max-width: 767px) {
   .products-skeleton {
     grid-template-columns: 1fr;
@@ -1034,13 +1048,13 @@ body {
 }
 
 /* ===================================
-   Летающая картинка в корзину
+   Add to Cart Fly Animation
    =================================== */
 
 .fly-clone {
   position: fixed;
   z-index: 9999;
-  pointer-events: none; /* Чтобы мышка не реагировала на летящий объект */
+  pointer-events: none;
   border-radius: 50%;
   background-color: var(--color-bg);
   box-shadow: 0 4px 12px rgba(143, 174, 155, 0.4);
@@ -1049,11 +1063,9 @@ body {
   justify-content: center;
   font-size: 24px;
   object-fit: contain;
-  /* Плавная анимация перемещения и сжатия */
   transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.8s ease-in;
 }
 
-/* Прыжок счетчика корзины */
 @keyframes cart-pop {
   0%   { transform: scale(1); }
   50%  { transform: scale(1.4); color: var(--color-primary); }

@@ -1,8 +1,8 @@
 /* =========================================================
-   DRESS — адаптивные стили
+   DRESS — Responsive Styles
    ========================================================= */
 
-/* ---------- Бургер-кнопка (скрыта на десктопе) ---------- */
+/* ---------- Hamburger Button (hidden on desktop) ---------- */
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -37,15 +37,15 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ---------- Планшеты / небольшие ноутбуки ---------- */
+/* ---------- Tablets / Small Laptops ---------- */
 @media (max-width: 900px) {
-  /* Шапка */
+  /* Header */
   .site-header__inner {
     flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
     position: relative;
-    padding: 12px; /* Чуть уменьшили отступы для телефона */
+    padding: 12px; /* Slightly reduce padding for mobile */
   }
 
   .nav-toggle {
@@ -55,21 +55,21 @@
 
   .site-header__logo {
     order: 0;
-    font-size: 20px !important; /* Логотип чуть меньше на мобилке */
+    font-size: 20px !important; /* Slightly smaller logo on mobile */
   }
   
   .site-header__logo span:first-child {
-    font-size: 24px !important; /* Эмодзи платья меньше */
+    font-size: 24px !important; /* Smaller dress emoji */
   }
 
-  /* Блок с иконками справа */
+  /* Right icons container */
   .site-header__inner > div[style*="margin-left: auto"] {
     order: 2;
     margin-left: auto !important;
-    gap: 4px !important; /* Уменьшаем отступ между кнопками */
+    gap: 4px !important; /* Reduce gap between buttons */
   }
 
-  /* Делаем кнопки корзины и избранного компактнее (квадратными) */
+  /* Make cart and favorites buttons compact (squares) */
   .cart-link, 
   .favorites-btn, 
   .theme-toggle {
@@ -79,10 +79,10 @@
   
   .cart-link span:not([aria-hidden="true"]), 
   .favorites-btn span:not([aria-hidden="true"]) {
-    font-size: 13px; /* Уменьшаем цифры */
+    font-size: 13px; /* Smaller numbers */
   }
 
-  /* Выпадающее меню */
+  /* Dropdown menu */
   .site-nav {
     position: absolute;
     top: 100%;
@@ -124,7 +124,7 @@
     text-align: center;
   }
 
-  /* Каталог */
+  /* Catalog */
   .catalog-layout {
     display: block;
   }
@@ -154,7 +154,7 @@
   }
 }
 
-/* На десктопе бургер не нужен */
+/* No hamburger on desktop */
 @media (min-width: 901px) {
   .nav-toggle { display: none; }
   .site-nav {
@@ -168,7 +168,7 @@
   }
 }
 
-/* ---------- Телефоны: сетка карточек 2 в ряд ---------- */
+/* ---------- Phones: 2-Column Product Grid ---------- */
 @media (max-width: 640px) {
   .products-grid {
     display: grid;
@@ -230,7 +230,7 @@
     font-size: 13px;
   }
 
-  /* Действия в карточке (если используете класс) */
+  /* Card Actions (if using class) */
   .product-card__actions {
     flex-direction: column;
     gap: 6px;
@@ -241,14 +241,14 @@
   }
 }
 
-/* Очень узкие экраны */
+/* Very Narrow Screens */
 @media (max-width: 360px) {
   .products-grid { gap: 8px; }
   .product-card__title { font-size: 14px; }
   .product-card__content .button { font-size: 12px; padding: 7px 8px; }
 }
 
-/* ---------- Футер на мобильных ---------- */
+/* ---------- Footer on Mobile ---------- */
 @media (max-width: 768px) {
   footer > div[style*="max-width: 1100px"] {
     display: grid !important;
@@ -292,27 +292,27 @@
   }
 }
 
-/* ---------- Общие мелочи ---------- */
+/* ---------- General Minor Tweaks ---------- */
 @media (max-width: 640px) {
   .main { padding-left: 12px; padding-right: 12px; }
   .section { padding-top: 20px; padding-bottom: 20px; }
   h1 { font-size: 24px; }
   h2 { font-size: 20px; }
 
-  /* Таблицы — горизонтальный скролл */
+  /* Tables — horizontal scroll */
   .table-wrapper {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Модальные окна — на всю ширину */
+  /* Modals — full width */
   .order-dialog {
     width: calc(100vw - 24px);
     max-width: 100%;
     padding: 16px;
   }
 
-  /* Чат — не вылезает за экран */
+  /* Chat widget — avoid overflow */
   .chat-widget__window {
     width: calc(100vw - 24px);
     right: 0;
