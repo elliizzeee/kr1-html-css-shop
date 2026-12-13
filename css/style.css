@@ -1114,3 +1114,23 @@ body {
   display: inline-block;
   animation: cart-pop 0.4s ease-out;
 }
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  font-weight: bold;
+  font-size: 14px;
+}
+.cart-link:hover {
+  background: var(--color-surface-accent);
+}
+.cart-link[aria-current="page"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

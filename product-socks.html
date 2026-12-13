@@ -14,41 +14,39 @@
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
   <header class="site-header">
     <div class="site-header__inner">
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
       <a class="site-header__logo" href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 24px;">
         <span style="font-size: 32px; line-height: 1;" aria-hidden="true">👗</span>
         <span>DRESS</span>
       </a>
-      
-      <div style="display: flex; gap: 8px; margin-left: auto;">
-        <!-- Оставили только кнопку темы -->
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-      </div>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="delivery.html">Доставка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="about.html">О нас</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
+
+      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+        <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
+          <span aria-hidden="true">🛒</span>
+          <span id="cart-count">0</span>
+        </a>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+      </div>
     </div>
   </header>
-
 
   <main id="main" class="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -60,26 +58,34 @@
     <section class="section product-detail">
       <div class="product-detail__media">
         <div class="product-card__image-wrapper" style="height: 300px; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-          <img src="images/носки.png" alt="Носки" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="images/носки.png"
+               alt="Набор хлопковых носков, 3 пары, белого цвета"
+               style="width: 100%; height: 100%; object-fit: contain;">
         </div>
       </div>
       <div class="product-detail__info">
         <h1 class="product-detail__title">Носки</h1>
-        <p class="product-detail__description">Хлопковые носки (3 пары). Мягкие, дышащие и долговечные. Идеальны для ежедневной носки.</p>
+        <p class="product-detail__description">Хлопковые носки (3 пары). Мягкие, дышащие, отлично держат форму после стирки.</p>
         <p class="product-detail__price">Цена: 500 руб.</p>
         <div style="margin-bottom: 16px;">
           <label for="size-select" style="font-weight: bold; margin-right: 8px;">Размер:</label>
           <select id="size-select" class="size-select" style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
-            <option value="XS">XS</option>
-            <option value="S">S</option>
-            <option value="M" selected>M</option>
-            <option value="L">L</option>
-            <option value="XL">XL</option>
+            <option value="S">S (35-38)</option>
+            <option value="M" selected>M (39-42)</option>
+            <option value="L">L (43-46)</option>
           </select>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <button class="button button--secondary cart-add" data-name="Название" data-price="Цена" data-image="images/файл.png" data-link="product-файл.html" type="button" style="padding: 12px 24px; width: 100%; max-width: 250px;">Добавить в корзину</button>
-          <button class="fav-toggle" data-id="Носки" type="button" aria-label="Добавить в избранное">🤍</button>
+          <button class="button button--secondary cart-add"
+                  data-name="Носки"
+                  data-price="500"
+                  data-image="images/носки.png"
+                  data-link="product-socks.html"
+                  type="button"
+                  style="padding: 12px 24px; width: 100%; max-width: 250px;">Добавить в корзину</button>
+          <button class="fav-toggle" data-id="Носки" type="button" aria-label="Добавить товар «Носки» в избранное">
+            <span aria-hidden="true">🤍</span>
+          </button>
         </div>
       </div>
     </section>
@@ -94,29 +100,12 @@
             <tr><td>Бренд</td><td>DRESS</td></tr>
             <tr><td>Страна производства</td><td>Россия</td></tr>
             <tr><td>Состав</td><td>80% хлопок, 20% полиамид</td></tr>
-            <tr><td>Комплектация</td><td>3 пары</td></tr>
-            <tr><td>Плотность</td><td>Средняя</td></tr>
-            <tr><td>Резинка</td><td>Широкая, не давит</td></tr>
+            <tr><td>Тип</td><td>Классические</td></tr>
+            <tr><td>Количество</td><td>3 пары</td></tr>
             <tr><td>Сезон</td><td>Всесезонный</td></tr>
-            <tr><td>Цвет</td><td>Ассорти (3 цвета)</td></tr>
+            <tr><td>Цвет</td><td>Белый</td></tr>
             <tr><td>Уход</td><td>Стирка при 40°</td></tr>
             <tr><td>Артикул</td><td>SC-005</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Размерная сетка</h2>
-      <div class="table-wrapper">
-        <table class="specs-table">
-          <caption>Таблица размеров (Носки)</caption>
-          <thead><tr><th>Размер</th><th>Длина стопы (см)</th><th>Размер обуви</th><th>Количество</th></tr></thead>
-          <tbody>
-            <tr><td>S</td><td>23-24</td><td>36-38</td><td>3 пары</td></tr>
-            <tr><td>M</td><td>25-26</td><td>39-41</td><td>3 пары</td></tr>
-            <tr><td>L</td><td>27-28</td><td>42-44</td><td>3 пары</td></tr>
-            <tr><td>XL</td><td>29-30</td><td>45-47</td><td>3 пары</td></tr>
           </tbody>
         </table>
       </div>
@@ -126,16 +115,16 @@
       <h2>Отзывы покупателей</h2>
       <div class="reviews-list">
         <article class="review">
-          <h3 class="review__author">Дмитрий</h3>
-          <p class="review__rating">★★★★☆</p>
-          <p class="review__text">Обычные хорошие носки. Не скользят, не жмут.</p>
-          <p class="review__date">11 сентября 2026</p>
+          <h3 class="review__author">Игорь</h3>
+          <p class="review__rating">★★★★★</p>
+          <p class="review__text">Хорошие носки, не скользят, не натирают.</p>
+          <p class="review__date">20 сентября 2026</p>
         </article>
         <article class="review">
-          <h3 class="review__author">Алексей</h3>
-          <p class="review__rating">★★★★★</p>
-          <p class="review__text">За свои деньги отличный вариант, беру уже второй раз.</p>
-          <p class="review__date">2 октября 2026</p>
+          <h3 class="review__author">Павел</h3>
+          <p class="review__rating">★★★★☆</p>
+          <p class="review__text">Плотные, качественные. Чуть дороговато, но стоит.</p>
+          <p class="review__date">11 сентября 2026</p>
         </article>
       </div>
     </section>

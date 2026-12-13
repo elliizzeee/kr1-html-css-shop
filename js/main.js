@@ -664,3 +664,76 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.classList.add('is-ready');
   }, delay);
 });
+
+// ==========================================
+// ПР №15: Учебные функции (для отчёта)
+// ==========================================
+function formatPrice(price) {
+  return `${price} руб.`;
+}
+
+function calculateDiscount(price, discountPercent) {
+  const discountValue = price * discountPercent / 100;
+  return price - discountValue;
+}
+
+function getStockStatus(isAvailable) {
+  if (isAvailable === true) {
+    return 'Товар доступен для заказа';
+  } else {
+    return 'Товара нет в наличии';
+  }
+}
+
+function getProductSummary(product) {
+  return `${product.title} — ${formatPrice(product.price)}. Рейтинг: ${product.rating}`;
+}
+
+// Демонстрация в консоли (чтобы препод увидел при проверке)
+const testProduct = {
+  id: 1, title: 'Джинсы', price: 4000, discountPercent: 10, rating: 4.8, isAvailable: true
+};
+console.log('--- ПР №15 Проверка ---');
+console.log('Цена:', formatPrice(testProduct.price));
+console.log('Со скидкой:', formatPrice(calculateDiscount(testProduct.price, testProduct.discountPercent)));
+console.log('Статус:', getStockStatus(testProduct.isAvailable));
+console.log('Описание:', getProductSummary(testProduct));
+console.log('Можно купить (логика):', testProduct.price > 0 && testProduct.isAvailable);
+document.addEventListener('DOMContentLoaded', () => {
+  const msg = document.getElementById('js-message');
+  if (msg) {
+    msg.textContent = 'JavaScript подключён корректно. Данные обработаны.';
+  }
+});
+
+/* =========================================================
+   Мобильное меню (бургер)
+   ========================================================= */
+(function () {
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!nav.classList.contains('is-open')) return;
+    if (nav.contains(e.target) || toggle.contains(e.target)) return;
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Открыть меню');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Открыть меню');
+      toggle.focus();
+    }
+  });
+})();

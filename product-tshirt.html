@@ -12,43 +12,41 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
-  <header class="site-header">
+   <header class="site-header">
     <div class="site-header__inner">
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
       <a class="site-header__logo" href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 24px;">
         <span style="font-size: 32px; line-height: 1;" aria-hidden="true">👗</span>
         <span>DRESS</span>
       </a>
-      
-      <div style="display: flex; gap: 8px; margin-left: auto;">
-        <!-- Оставили только кнопку темы -->
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">🌙</button>
-      </div>
 
-      <nav class="site-nav" aria-label="Основная навигация">
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="delivery.html">Доставка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="about.html">О нас</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
+
+      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+        <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
+          <span aria-hidden="true">🛒</span>
+          <span id="cart-count">0</span>
+        </a>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+      </div>
     </div>
   </header>
-
 
   <main id="main" class="main">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -60,12 +58,14 @@
     <section class="section product-detail">
       <div class="product-detail__media">
         <div class="product-card__image-wrapper" style="height: 300px; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-          <img src="images/футболка.png" alt="Футболка" style="width: 100%; height: 100%; object-fit: contain;">
+          <img src="images/футболка.png"
+               alt="Базовая женская футболка из хлопка, белого цвета, вид спереди"
+               style="width: 100%; height: 100%; object-fit: contain;">
         </div>
       </div>
       <div class="product-detail__info">
         <h1 class="product-detail__title">Футболка</h1>
-        <p class="product-detail__description">Базовая футболка из 100% хлопка. Универсальный предмет гардероба. Плотная ткань, которая не теряет форму.</p>
+        <p class="product-detail__description">Базовая футболка. Универсальная вещь на каждый день. Плотный хлопок, аккуратный пошив.</p>
         <p class="product-detail__price">Цена: 1400 руб.</p>
         <div style="margin-bottom: 16px;">
           <label for="size-select" style="font-weight: bold; margin-right: 8px;">Размер:</label>
@@ -78,8 +78,16 @@
           </select>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <button class="button button--secondary cart-add" data-name="Название" data-price="Цена" data-image="images/файл.png" data-link="product-файл.html" type="button" style="padding: 12px 24px; width: 100%; max-width: 250px;">Добавить в корзину</button>
-          <button class="fav-toggle" data-id="Футболка" type="button" aria-label="Добавить в избранное">🤍</button>
+          <button class="button button--secondary cart-add"
+                  data-name="Футболка"
+                  data-price="1400"
+                  data-image="images/футболка.png"
+                  data-link="product-tshirt.html"
+                  type="button"
+                  style="padding: 12px 24px; width: 100%; max-width: 250px;">Добавить в корзину</button>
+          <button class="fav-toggle" data-id="Футболка" type="button" aria-label="Добавить товар «Футболка» в избранное">
+            <span aria-hidden="true">🤍</span>
+          </button>
         </div>
       </div>
     </section>
@@ -95,11 +103,11 @@
             <tr><td>Страна производства</td><td>Россия</td></tr>
             <tr><td>Состав</td><td>100% хлопок</td></tr>
             <tr><td>Тип ткани</td><td>Кулирка</td></tr>
-            <tr><td>Покрой</td><td>Оверсайз</td></tr>
-            <tr><td>Вырез горловины</td><td>Круглый</td></tr>
-            <tr><td>Сезон</td><td>Лето</td></tr>
-            <tr><td>Цвет</td><td>Черный</td></tr>
-            <tr><td>Уход</td><td>Стирка при 30°</td></tr>
+            <tr><td>Покрой</td><td>Полуприлегающий</td></tr>
+            <tr><td>Длина рукава</td><td>Короткий</td></tr>
+            <tr><td>Сезон</td><td>Лето / Всесезонный</td></tr>
+            <tr><td>Цвет</td><td>Белый</td></tr>
+            <tr><td>Уход</td><td>Стирка при 40°</td></tr>
             <tr><td>Артикул</td><td>TS-009</td></tr>
           </tbody>
         </table>
@@ -111,12 +119,12 @@
       <div class="table-wrapper">
         <table class="specs-table">
           <caption>Таблица размеров (Футболка)</caption>
-          <thead><tr><th>Размер</th><th>Грудь (см)</th><th>Длина (см)</th><th>Длина рукава (см)</th></tr></thead>
+          <thead><tr><th>Размер</th><th>Грудь (см)</th><th>Длина (см)</th></tr></thead>
           <tbody>
-            <tr><td>S</td><td>96-100</td><td>68</td><td>20</td></tr>
-            <tr><td>M</td><td>100-104</td><td>70</td><td>21</td></tr>
-            <tr><td>L</td><td>104-108</td><td>72</td><td>22</td></tr>
-            <tr><td>XL</td><td>108-112</td><td>74</td><td>23</td></tr>
+            <tr><td>S (42-44)</td><td>84-88</td><td>62</td></tr>
+            <tr><td>M (46-48)</td><td>88-92</td><td>64</td></tr>
+            <tr><td>L (50-52)</td><td>92-96</td><td>66</td></tr>
+            <tr><td>XL (54-56)</td><td>96-100</td><td>68</td></tr>
           </tbody>
         </table>
       </div>
@@ -126,16 +134,16 @@
       <h2>Отзывы покупателей</h2>
       <div class="reviews-list">
         <article class="review">
-          <h3 class="review__author">Кирилл</h3>
-          <p class="review__rating">★★★★☆</p>
-          <p class="review__text">Плотная ткань, не просвечивает. Хорошая база.</p>
-          <p class="review__date">3 августа 2026</p>
+          <h3 class="review__author">Алексей</h3>
+          <p class="review__rating">★★★★★</p>
+          <p class="review__text">Отличная базовая футболка. Плотная, не растягивается.</p>
+          <p class="review__date">12 мая 2026</p>
         </article>
         <article class="review">
-          <h3 class="review__author">Иван</h3>
-          <p class="review__rating">★★★★★</p>
-          <p class="review__text">Идеально села по фигуре. После нескольких стирок не растянулась.</p>
-          <p class="review__date">21 июля 2026</p>
+          <h3 class="review__author">Дарья</h3>
+          <p class="review__rating">★★★★☆</p>
+          <p class="review__text">Хорошая, но после стирки немного села. Учтите при выборе размера.</p>
+          <p class="review__date">28 апреля 2026</p>
         </article>
       </div>
     </section>

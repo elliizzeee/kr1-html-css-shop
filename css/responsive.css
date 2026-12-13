@@ -1,213 +1,299 @@
-/* Адаптивные стили для контрольной работы
-   Подход: Mobile First. */
+/* =========================================================
+   DRESS — адаптивные стили
+   ========================================================= */
 
-/* ===== Базовые правила ===== */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
-body {
-  overflow-x: hidden;
-}
-
-/* =======================================================
-   ШАПКА И НАВИГАЦИЯ
-   ======================================================= */
-
-/* По умолчанию (на мобилках) — колонка */
-.site-nav__list {
-  display: flex;
+/* ---------- Бургер-кнопка (скрыта на десктопе) ---------- */
+.nav-toggle {
+  display: none;
   flex-direction: column;
-  gap: var(--space-sm, 8px);
-  padding: 0;
-  margin: var(--space-md) 0 0;
-  list-style: none;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: inherit;
 }
 
-/* На компьютерах (от 992px) — строго в одну строку, как было */
-@media (min-width: 992px) {
-  .site-nav__list {
-    flex-direction: row;
-    flex-wrap: nowrap; /* Запрещаем перенос строк */
-    justify-content: center;
+.nav-toggle__bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Планшеты / небольшие ноутбуки ---------- */
+@media (max-width: 900px) {
+  /* Шапка */
+  .site-header__inner {
+    flex-wrap: nowrap;
     align-items: center;
-    gap: var(--space-md);
-    margin-top: var(--space-md);
+    gap: 8px;
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    order: -1;
+  }
+
+  .site-header__logo {
+    order: 0;
+  }
+
+  .site-header__inner > div[style*="margin-left: auto"] {
+    order: 2;
+    margin-left: auto !important;
+  }
+
+  /* Выпадающее меню */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 100;
+  }
+
+  .site-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    padding: 8px 0;
+    margin: 0;
   }
 
   .site-nav__item {
-    margin-bottom: 0;
+    width: 100%;
   }
 
-  /* Возвращаем нормальные отступы шапке */
-  .site-header__inner {
-    padding: var(--space-lg);
+  .site-nav__link {
+    display: block;
+    padding: 12px 20px;
+    font-size: 16px;
   }
-  
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-}
 
-/* На мобилках шапка не прилипает и занимает всю ширину */
-@media (max-width: 991px) {
-  .site-header {
-    position: static;
-  }
-  .site-header__inner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-/* ===== Hero ===== */
-.hero {
-  display: grid;
-  gap: var(--space-lg, 24px);
-  align-items: center;
-}
-
-/* ===== Сетка карточек товаров ===== */
-/* На мобилках — 1 колонка */
-.products-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md, 16px);
-}
-
-/* На планшетах — 2 колонки */
-@media (min-width: 768px) {
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* На компьютерах — 3 колонки (как было в твоем style.css) */
-@media (min-width: 992px) {
-  .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* ===== Каталог и фильтр ===== */
-.catalog-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "filters"
-    "products";
-  gap: var(--space-lg, 24px);
-}
-
-.catalog-filters {
-  grid-area: filters;
-  position: static;
-}
-
-.catalog-products {
-  grid-area: products;
-}
-
-/* На компьютерах фильтр слева */
-@media (min-width: 992px) {
+  /* Каталог */
   .catalog-layout {
-    grid-template-columns: 260px 1fr;
-    grid-template-areas: "filters products";
+    display: block;
   }
 
   .catalog-filters {
-    position: sticky;
-    top: 190px;
-    align-self: start;
+    margin-bottom: 20px;
+  }
+
+  .filters-form fieldset {
+    margin-bottom: 14px;
+  }
+
+  .filters-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .catalog-controls {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .catalog-controls input,
+  .catalog-controls select {
+    width: 100%;
   }
 }
 
-/* ===== Изображения в карточках ===== */
-.product-card__image-wrapper {
-  width: 100%;
-  height: 200px;
-  background-color: #f2f2f2;
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.product-card__image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* Иконки не обрезаются */
-  display: block;
-}
-
-/* ===== Форма заявки ===== */
-.order-form__input,
-.order-form__select,
-.order-form__textarea {
-  width: 100%;
-  min-height: 44px;
-}
-
-.order-form__actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md, 16px);
-}
-
-.order-form__actions .button {
-  width: 100%;
-}
-
-@media (min-width: 768px) {
-  .order-form__actions {
-    flex-direction: row;
-  }
-
-  .order-form__actions .button {
-    width: auto;
+/* На десктопе бургер не нужен */
+@media (min-width: 901px) {
+  .nav-toggle { display: none; }
+  .site-nav {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    box-shadow: none;
+    border: none;
   }
 }
 
-/* ===== Таблицы ===== */
-.table-wrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+/* ---------- Телефоны: сетка карточек 2 в ряд ---------- */
+@media (max-width: 640px) {
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .product-card__image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+
+  .product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card__content {
+    padding: 10px;
+  }
+
+  .product-card__title {
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+
+  .product-card__description {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-card__price {
+    font-size: 15px;
+    margin: 0 0 10px;
+  }
+
+  .product-card__content > div[style*="display: flex"] {
+    flex-direction: column;
+    gap: 6px !important;
+    margin-top: 8px !important;
+  }
+
+  .product-card__content .button {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  /* Действия в карточке (если используете класс) */
+  .product-card__actions {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .product-card__actions .button {
+    width: 100%;
+  }
 }
 
-.specs-table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
+/* Очень узкие экраны */
+@media (max-width: 360px) {
+  .products-grid { gap: 8px; }
+  .product-card__title { font-size: 14px; }
+  .product-card__content .button { font-size: 12px; padding: 7px 8px; }
 }
 
-/* Ссылка пропуска к основному содержимому */
-.skip-link {
-  position: absolute;
-  left: 16px;
-  top: -100px;
-  z-index: 1000;
-  padding: 8px 12px;
-  color: #ffffff;
-  background-color: #111111;
-  border-radius: 6px;
-  text-decoration: none;
+/* ---------- Футер на мобильных ---------- */
+@media (max-width: 768px) {
+  footer > div[style*="max-width: 1100px"] {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 28px !important;
+    padding: 0 4px;
+  }
+
+  footer > div[style*="max-width: 1100px"] > div {
+    flex: none !important;
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  footer ul {
+    line-height: 1.9 !important;
+  }
+
+  footer h4 {
+    margin-bottom: 10px !important;
+    font-size: 16px !important;
+  }
+
+  footer p,
+  footer li,
+  footer a {
+    font-size: 14px !important;
+  }
+
+  footer a[href="index.html"] span[style*="font-size: 28px"] {
+    font-size: 24px !important;
+  }
 }
 
-.skip-link:focus,
-.skip-link:focus-visible {
-  top: 16px;
+@media (max-width: 480px) {
+  footer > div[style*="max-width: 1100px"] {
+    grid-template-columns: 1fr 1fr;
+  }
+  footer > div[style*="max-width: 1100px"] > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Общие мелочи ---------- */
+@media (max-width: 640px) {
+  .main { padding-left: 12px; padding-right: 12px; }
+  .section { padding-top: 20px; padding-bottom: 20px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+
+  /* Таблицы — горизонтальный скролл */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Модальные окна — на всю ширину */
+  .order-dialog {
+    width: calc(100vw - 24px);
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  /* Чат — не вылезает за экран */
+  .chat-widget__window {
+    width: calc(100vw - 24px);
+    right: 0;
+    left: auto;
+  }
 }
