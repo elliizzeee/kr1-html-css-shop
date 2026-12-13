@@ -45,6 +45,7 @@
     align-items: center;
     gap: 8px;
     position: relative;
+    padding: 12px; /* Чуть уменьшили отступы для телефона */
   }
 
   .nav-toggle {
@@ -54,11 +55,31 @@
 
   .site-header__logo {
     order: 0;
+    font-size: 20px !important; /* Логотип чуть меньше на мобилке */
+  }
+  
+  .site-header__logo span:first-child {
+    font-size: 24px !important; /* Эмодзи платья меньше */
   }
 
+  /* Блок с иконками справа */
   .site-header__inner > div[style*="margin-left: auto"] {
     order: 2;
     margin-left: auto !important;
+    gap: 4px !important; /* Уменьшаем отступ между кнопками */
+  }
+
+  /* Делаем кнопки корзины и избранного компактнее (квадратными) */
+  .cart-link, 
+  .favorites-btn, 
+  .theme-toggle {
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+  
+  .cart-link span:not([aria-hidden="true"]), 
+  .favorites-btn span:not([aria-hidden="true"]) {
+    font-size: 13px; /* Уменьшаем цифры */
   }
 
   /* Выпадающее меню */
@@ -100,6 +121,7 @@
     display: block;
     padding: 12px 20px;
     font-size: 16px;
+    text-align: center;
   }
 
   /* Каталог */
