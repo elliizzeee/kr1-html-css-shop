@@ -1,4 +1,8 @@
 // ==========================================
+// DRESS — main.js (полная версия)
+// ==========================================
+
+// ==========================================
 // 0. ОБЩИЕ ФУНКЦИИ
 // ==========================================
 function updateCartCount() {
@@ -7,7 +11,7 @@ function updateCartCount() {
 
   if (cartCountEl) {
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    cartCountEl.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountEl.textContent = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
   }
   if (favoritesCountEl) {
     const favs = JSON.parse(localStorage.getItem('favorites')) || [];
@@ -56,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 3. МОДАЛЬНОЕ ОКНО (Только на index.html)
+// 3. МОДАЛЬНОЕ ОКНО (index.html)
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
   const orderDialog = document.getElementById('order-dialog');
@@ -136,33 +140,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const cartCountEl = document.getElementById('cart-count');
         if (cartCountEl) {
           cartCountEl.classList.remove('cart-pop');
-          void cartCountEl.offsetWidth; // Трюк для перезапуска анимации
+          void cartCountEl.offsetWidth;
           cartCountEl.classList.add('cart-pop');
         }
 
         updateCartCount();
 
         // 3. ЛЕТАЮЩАЯ КАРТИНКА
-        // Ищем, что будет летать (картинку или эмодзи)
         const cardImg = btn.closest('.product-card__image-wrapper')?.querySelector('.product-card__image');
         const imageUrl = btn.dataset.image;
         
-        // Если картинка не загрузилась или это иконка — летит кружок с эмодзи одежды
         const flyElement = document.createElement(cardImg ? 'img' : 'div');
         
         if (cardImg) {
           flyElement.src = imageUrl;
         } else {
-          flyElement.textContent = '👕'; // Дефолтная иконка
+          flyElement.textContent = '👕';
         }
         
         flyElement.className = 'fly-clone';
         
-        // Получаем координаты кнопки и корзины
         const btnRect = btn.getBoundingClientRect();
         const cartRect = document.getElementById('cart-count')?.getBoundingClientRect();
         
-        // Начальная позиция (откуда летит)
         flyElement.style.left = btnRect.left + 'px';
         flyElement.style.top = btnRect.top + 'px';
         flyElement.style.width = '50px';
@@ -170,22 +170,17 @@ document.addEventListener('DOMContentLoaded', () => {
         
         document.body.appendChild(flyElement);
 
-        // Если корзина есть на странице — летим в неё
         if (cartRect) {
-          // Вычисляем, куда лететь
           const targetX = cartRect.left + (cartRect.width / 2) - 25;
           const targetY = cartRect.top + (cartRect.height / 2) - 25;
           
-          // Запускаем анимацию с небольшой задержкой, чтобы браузер отрисовал элемент
           requestAnimationFrame(() => {
             flyElement.style.transform = `translate(${targetX - btnRect.left}px, ${targetY - btnRect.top}px) scale(0.3)`;
             flyElement.style.opacity = '0';
           });
           
-          // Удаляем элемент после завершения анимации
           setTimeout(() => flyElement.remove(), 800);
         } else {
-          // Если корзины нет на странице (например, на странице товара) — просто исчезает
           setTimeout(() => flyElement.remove(), 800);
         }
       });
@@ -252,92 +247,84 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 6. ПОИСК И ФИЛЬТРАЦИЯ
+// 6. ФИЛЬТРАЦИЯ И СОРТИРОВКА КАТАЛОГА
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-  const searchInput       = document.getElementById('search-input');
   const instockCheckbox   = document.getElementById('instock-checkbox');
   const discountCheckbox  = document.getElementById('discount-checkbox');
   const sortSelect        = document.getElementById('sort-price');
   const priceFrom         = document.getElementById('price-from');
   const priceTo           = document.getElementById('price-to');
-  const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
   const fabricCheckboxes  = document.querySelectorAll('.fabric-filter');
   const filterForm        = document.querySelector('.filters-form');
-  const productsGrid      = document.querySelector('.catalog-products .products-grid');
+  const productsGrid      = document.getElementById('products-grid');
 
-  if (searchInput && instockCheckbox) {
-    const productCards = Array.from(document.querySelectorAll('.product-card'));
+  if (!productsGrid) return;
 
-    function applyFilters() {
-      const searchText = searchInput.value.toLowerCase().trim();
-      const onlyInStock = instockCheckbox.checked;
-      const onlyDiscount = discountCheckbox ? discountCheckbox.checked : false;
-      const minPrice = priceFrom && priceFrom.value ? Number(priceFrom.value) : 0;
-      const maxPrice = priceTo && priceTo.value ? Number(priceTo.value) : Infinity;
+  const productCards = Array.from(productsGrid.querySelectorAll('.product-card'));
+  const originalOrder = productCards.slice();
 
-      const checkedFabrics = Array.from(fabricCheckboxes)
-        .filter(cb => cb.checked)
-        .map(cb => cb.value.toLowerCase());
+  function applyFilters() {
+    const onlyInStock = instockCheckbox ? instockCheckbox.checked : false;
+    const onlyDiscount = discountCheckbox ? discountCheckbox.checked : false;
+    const minPrice = priceFrom && priceFrom.value ? Number(priceFrom.value) : 0;
+    const maxPrice = priceTo && priceTo.value ? Number(priceTo.value) : Infinity;
 
-      productCards.forEach(card => {
-        const title = (card.getAttribute('data-title') || '').toLowerCase();
-        const inStock = card.getAttribute('data-instock') === 'true';
-        const price = Number(card.getAttribute('data-price')) || 0;
-        const fabric = (card.getAttribute('data-fabric') || '').toLowerCase();
-        const hasDiscount = card.getAttribute('data-discount') === 'true';
+    const checkedFabrics = Array.from(fabricCheckboxes)
+      .filter(cb => cb.checked)
+      .map(cb => cb.value.toLowerCase());
 
-        const matchesSearch   = title.includes(searchText);
-        const matchesStock    = !onlyInStock || inStock;
-        const matchesDiscount = !onlyDiscount || hasDiscount;
-        const matchesPrice    = price >= minPrice && price <= maxPrice;
-        const matchesFabric   = checkedFabrics.length === 0 || checkedFabrics.includes(fabric);
+    // 1. Фильтр (скрыть/показать)
+    productCards.forEach(card => {
+      const inStock = card.getAttribute('data-instock') === 'true';
+      const price = Number(card.getAttribute('data-price')) || 0;
+      const fabric = (card.getAttribute('data-fabric') || '').toLowerCase();
+      const hasDiscount = card.getAttribute('data-discount') === 'true';
 
-        if (matchesSearch && matchesStock && matchesDiscount && matchesPrice && matchesFabric) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
+      const matchesStock    = !onlyInStock || inStock;
+      const matchesDiscount = !onlyDiscount || hasDiscount;
+      const matchesPrice    = price >= minPrice && price <= maxPrice;
+      const matchesFabric   = checkedFabrics.length === 0 || checkedFabrics.includes(fabric);
 
-      // Сортировка
-      if (sortSelect && productsGrid) {
-        const mode = sortSelect.value;
-        if (mode === 'asc' || mode === 'desc') {
-          productCards.sort((a, b) => {
-            const pa = Number(a.getAttribute('data-price')) || 0;
-            const pb = Number(b.getAttribute('data-price')) || 0;
-            return mode === 'asc' ? pa - pb : pb - pa;
-          });
-          productCards.forEach(card => productsGrid.appendChild(card));
-        } else {
-          productCards.sort((a, b) => {
-            const ta = (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '');
-            return ta;
-          });
-          productCards.forEach(card => productsGrid.appendChild(card));
-        }
+      card.style.display = (matchesStock && matchesDiscount && matchesPrice && matchesFabric) ? '' : 'none';
+    });
+
+    // 2. Сортировка — перекладываем ВСЕ карточки
+    if (sortSelect) {
+      const mode = sortSelect.value;
+      let sorted;
+
+      if (mode === 'asc' || mode === 'desc') {
+        sorted = productCards.slice().sort((a, b) => {
+          const pa = Number(a.getAttribute('data-price')) || 0;
+          const pb = Number(b.getAttribute('data-price')) || 0;
+          return mode === 'asc' ? pa - pb : pb - pa;
+        });
+      } else {
+        sorted = originalOrder.slice();
       }
-    }
 
-    // Слушатели
-    searchInput.addEventListener('input', applyFilters);
-    instockCheckbox.addEventListener('change', applyFilters);
-    if (discountCheckbox) discountCheckbox.addEventListener('change', applyFilters);
-    if (sortSelect) sortSelect.addEventListener('change', applyFilters);
-    if (priceFrom) priceFrom.addEventListener('input', applyFilters);
-    if (priceTo) priceTo.addEventListener('input', applyFilters);
-    categoryCheckboxes.forEach(cb => cb.addEventListener('change', applyFilters));
-    fabricCheckboxes.forEach(cb => cb.addEventListener('change', applyFilters));
-    if (filterForm) {
-      filterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        applyFilters();
-      });
+      // Очищаем и добавляем в нужном порядке
+      productsGrid.innerHTML = '';
+      sorted.forEach(card => productsGrid.appendChild(card));
     }
   }
-});
 
+  // Слушатели
+  if (instockCheckbox) instockCheckbox.addEventListener('change', applyFilters);
+  if (discountCheckbox) discountCheckbox.addEventListener('change', applyFilters);
+  if (sortSelect) sortSelect.addEventListener('change', applyFilters);
+  if (priceFrom) priceFrom.addEventListener('input', applyFilters);
+  if (priceTo) priceTo.addEventListener('input', applyFilters);
+  fabricCheckboxes.forEach(cb => cb.addEventListener('change', applyFilters));
+
+  if (filterForm) {
+    filterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters();
+    });
+  }
+});
 // ==========================================
 // 7. ОТРИСОВКА КОРЗИНЫ И ВАЛИДАЦИЯ
 // ==========================================
@@ -516,6 +503,91 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+/* =========================================================
+   Промокод в корзине
+   ========================================================= */
+(function () {
+  const promoInput = document.getElementById('promo-input');
+  const applyBtn = document.getElementById('promo-apply-btn');
+  const message = document.getElementById('promo-message');
+  const discountRow = document.getElementById('promo-discount-row');
+  const discountEl = document.getElementById('cart-promo-discount');
+  const finalEl = document.getElementById('cart-final-total');
+
+  if (!promoInput || !applyBtn) return;
+
+  const VALID_CODES = {
+    'DRESS10': 10, // 10%
+  };
+
+  let appliedDiscount = 0;
+
+  function getCartTotal() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('cart') || '[]'); } catch (e) {}
+    return cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+  }
+
+  function getDeliveryCost() {
+    const selected = document.querySelector('input[name="delivery"]:checked');
+    return selected ? Number(selected.value) : 0;
+  }
+
+  function recalc() {
+    const itemsTotal = getCartTotal();
+    const delivery = getDeliveryCost();
+    const discount = Math.round(itemsTotal * appliedDiscount / 100);
+    const finalTotal = itemsTotal - discount + delivery;
+
+    if (discountEl) discountEl.textContent = discount;
+    if (discountRow) discountRow.hidden = appliedDiscount === 0;
+    if (finalEl) finalEl.textContent = finalTotal;
+  }
+
+  applyBtn.addEventListener('click', () => {
+    const code = (promoInput.value || '').trim().toUpperCase();
+    if (!code) {
+      message.textContent = 'Введите промокод';
+      message.style.color = 'var(--color-danger)';
+      return;
+    }
+
+    if (VALID_CODES[code]) {
+      appliedDiscount = VALID_CODES[code];
+      message.textContent = `Промокод применён: скидка ${appliedDiscount}%`;
+      message.style.color = 'var(--color-success)';
+      localStorage.setItem('dress_promo_applied', code);
+      recalc();
+    } else {
+      appliedDiscount = 0;
+      message.textContent = 'Неверный промокод';
+      message.style.color = 'var(--color-danger)';
+      localStorage.removeItem('dress_promo_applied');
+      recalc();
+    }
+  });
+
+  // Если промокод уже был применён ранее — подставляем
+  const savedCode = localStorage.getItem('dress_promo_applied');
+  if (savedCode && VALID_CODES[savedCode]) {
+    promoInput.value = savedCode;
+    appliedDiscount = VALID_CODES[savedCode];
+    message.textContent = `Промокод применён: скидка ${appliedDiscount}%`;
+    message.style.color = 'var(--color-success)';
+  }
+
+  // Пересчёт при смене доставки
+  document.querySelectorAll('.delivery-radio').forEach(r => {
+    r.addEventListener('change', () => setTimeout(recalc, 0));
+  });
+
+  // Пересчёт при изменении корзины (кнопки +/-/удалить)
+  const observer = new MutationObserver(() => recalc());
+  const cartList = document.getElementById('cart-page-list');
+  if (cartList) observer.observe(cartList, { childList: true, subtree: true });
+
+  recalc();
+})();
 // ==========================================
 // 8. ВИДЖЕТ ЧАТА
 // ==========================================
@@ -586,22 +658,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!openBtn || !dialog) return;
 
-  // Открыть
   openBtn.addEventListener('click', () => {
     dialog.showModal();
   });
 
-  // Закрыть
   if (closeBtn) {
     closeBtn.addEventListener('click', () => dialog.close());
   }
 
-  // Клик по фону (вне окна) — закрыть
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
 
-  // Маска телефона
   if (phoneInput) {
     phoneInput.addEventListener('focus', () => {
       if (!phoneInput.value) phoneInput.value = '+7 ';
@@ -624,7 +692,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Отправка
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -655,7 +722,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!skeleton || !grid) return;
 
-  // Эмуляция загрузки: 500–800 мс
   const delay = 500 + Math.random() * 300;
 
   setTimeout(() => {
@@ -689,7 +755,6 @@ function getProductSummary(product) {
   return `${product.title} — ${formatPrice(product.price)}. Рейтинг: ${product.rating}`;
 }
 
-// Демонстрация в консоли (чтобы препод увидел при проверке)
 const testProduct = {
   id: 1, title: 'Джинсы', price: 4000, discountPercent: 10, rating: 4.8, isAvailable: true
 };
@@ -699,6 +764,7 @@ console.log('Со скидкой:', formatPrice(calculateDiscount(testProduct.pr
 console.log('Статус:', getStockStatus(testProduct.isAvailable));
 console.log('Описание:', getProductSummary(testProduct));
 console.log('Можно купить (логика):', testProduct.price > 0 && testProduct.isAvailable);
+
 document.addEventListener('DOMContentLoaded', () => {
   const msg = document.getElementById('js-message');
   if (msg) {
@@ -735,5 +801,401 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-label', 'Открыть меню');
       toggle.focus();
     }
+  });
+})();
+
+/* =========================================================
+   Сворачиваемые фильтры каталога
+   ========================================================= */
+(function () {
+  const details = document.querySelector('.filters-details');
+  if (!details) return;
+
+  const mq = window.matchMedia('(max-width: 900px)');
+  function sync(e) {
+    details.open = !e.matches;
+  }
+  sync(mq);
+  if (mq.addEventListener) {
+    mq.addEventListener('change', sync);
+  } else {
+    mq.addListener(sync);
+  }
+
+  details.addEventListener('toggle', () => {
+    if (!mq.matches && !details.open) details.open = true;
+  });
+})();
+
+/* =========================================================
+   Глобальный поиск по сайту
+   ========================================================= */
+(function () {
+  const input = document.getElementById('site-search-input');
+  const results = document.getElementById('site-search-results');
+  if (!input || !results) return;
+
+  const pages = [
+    { title: 'Главная', url: 'index.html', desc: 'О магазине, популярные товары, FAQ' },
+    { title: 'Каталог', url: 'catalog.html', desc: 'Все товары, фильтры, поиск' },
+    { title: 'О нас', url: 'about.html', desc: 'Миссия и преимущества DRESS' },
+    { title: 'Контакты', url: 'contacts.html', desc: 'Адрес, телефон' },
+    { title: 'Доставка и оплата', url: 'delivery.html', desc: 'Способы доставки и возврат' },
+    { title: 'Профиль', url: 'profile.html', desc: 'Личный кабинет и заказы' },
+    { title: 'Мастер отзывов', url: 'reviews-master.html', desc: 'Оставить отзыв' },
+  ];
+
+  const products = [
+    { title: 'Топ', url: 'product-top.html', desc: 'Хлопок, 999 руб.' },
+    { title: 'Юбка', url: 'product-skirt.html', desc: 'Лён, 1500 руб.' },
+    { title: 'Джинсы', url: 'product-jeans.html', desc: 'Деним, 3600 руб.' },
+    { title: 'Шорты', url: 'product-shorts.html', desc: 'Полиэстер, 1500 руб.' },
+    { title: 'Носки', url: 'product-socks.html', desc: 'Хлопок, 500 руб.' },
+    { title: 'Рубашка', url: 'product-shirt.html', desc: 'Хлопок, 3500 руб.' },
+    { title: 'Лонгслив', url: 'product-longsleeve.html', desc: 'Хлопок, 2300 руб.' },
+    { title: 'Кардиган', url: 'product-cardigan.html', desc: 'Шерсть, 3000 руб.' },
+    { title: 'Футболка', url: 'product-tshirt.html', desc: 'Хлопок, 1400 руб.' },
+  ];
+
+  function render(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      results.classList.remove('is-open');
+      results.innerHTML = '';
+      return;
+    }
+
+    const foundPages = pages.filter(p =>
+      p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+    );
+    const foundProducts = products.filter(p =>
+      p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+    );
+
+    let html = '';
+    if (foundProducts.length) {
+      html += '<div class="site-search__group-title">Товары</div>';
+      html += foundProducts.map(p =>
+        `<a class="site-search__item" href="${p.url}">${p.title}<small>${p.desc}</small></a>`
+      ).join('');
+    }
+    if (foundPages.length) {
+      html += '<div class="site-search__group-title">Страницы</div>';
+      html += foundPages.map(p =>
+        `<a class="site-search__item" href="${p.url}">${p.title}<small>${p.desc}</small></a>`
+      ).join('');
+    }
+    if (!foundPages.length && !foundProducts.length) {
+      html = '<div class="site-search__empty">Ничего не найдено</div>';
+    }
+
+    results.innerHTML = html;
+    results.classList.add('is-open');
+  }
+
+  input.addEventListener('input', () => render(input.value));
+  input.addEventListener('focus', () => { if (input.value.trim()) render(input.value); });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#site-search')) {
+      results.classList.remove('is-open');
+    }
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      results.classList.remove('is-open');
+      input.blur();
+    }
+  });
+})();
+
+/* =========================================================
+   Логин / Регистрация (localStorage demo)
+   ========================================================= */
+(function () {
+  const dialog = document.getElementById('login-dialog');
+  if (!dialog) return;
+
+  const loginPane = document.getElementById('login-pane-login');
+  const registerPane = document.getElementById('login-pane-register');
+  const tabs = dialog.querySelectorAll('[data-login-tab]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const isLogin = tab.dataset.loginTab === 'login';
+      loginPane.classList.toggle('is-active', isLogin);
+      registerPane.classList.toggle('is-active', !isLogin);
+    });
+  });
+
+  dialog.querySelectorAll('[data-close-login]').forEach(btn => {
+    btn.addEventListener('click', () => dialog.close());
+  });
+
+  document.getElementById('login-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const user = {
+      name: localStorage.getItem('dress_user_name') || form.email.value.split('@')[0],
+      email: form.email.value,
+    };
+    localStorage.setItem('dress_user', JSON.stringify(user));
+    dialog.close();
+    updateProfileUI();
+    alert('Вы вошли как ' + user.email);
+  });
+
+  document.getElementById('register-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const user = {
+      name: form.name.value,
+      email: form.email.value,
+    };
+    localStorage.setItem('dress_user', JSON.stringify(user));
+    localStorage.setItem('dress_user_name', user.name);
+    dialog.close();
+    updateProfileUI();
+    alert('Регистрация успешна. Вы вошли как ' + user.email);
+  });
+
+  function updateProfileUI() {
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem('dress_user') || 'null'); } catch (e) {}
+    const profileLinks = document.querySelectorAll('.profile-link');
+    profileLinks.forEach(link => {
+      if (user) {
+        link.setAttribute('aria-label', 'Личный кабинет: ' + user.email);
+        link.title = user.email;
+      } else {
+        link.setAttribute('aria-label', 'Войти в личный кабинет');
+        link.title = 'Войти';
+      }
+    });
+  }
+
+  document.querySelectorAll('.profile-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      let user = null;
+      try { user = JSON.parse(localStorage.getItem('dress_user') || 'null'); } catch (err) {}
+      if (!user) {
+        e.preventDefault();
+        dialog.showModal();
+      }
+    });
+  });
+
+  updateProfileUI();
+})();
+
+/* =========================================================
+   Анимация цифр в блоке «DRESS в цифрах»
+   ========================================================= */
+(function () {
+  const statsSection = document.getElementById('stats');
+  const numbers = document.querySelectorAll('.stat-num');
+  if (!statsSection || !numbers.length) return;
+
+  let animated = false;
+
+  function animateNumber(el) {
+    const target = Number(el.dataset.target) || 0;
+    const suffix = el.dataset.suffix || '';
+    const duration = 1500; // мс
+    const start = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      // easeOutCubic для плавности
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(target * eased);
+
+      // Для 10000 показываем «10K»
+      if (target >= 1000) {
+        el.textContent = (value / 1000).toFixed(0) + 'K' + suffix;
+      } else {
+        el.textContent = value + suffix;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        // Финальное значение
+        if (target >= 1000) {
+          el.textContent = (target / 1000).toFixed(0) + 'K' + suffix;
+        } else {
+          el.textContent = target + suffix;
+        }
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function startAnimation() {
+    if (animated) return;
+    animated = true;
+    numbers.forEach(animateNumber);
+  }
+
+  // Запуск при попадании блока в экран
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startAnimation();
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(statsSection);
+  } else {
+    // Fallback: если IntersectionObserver не поддерживается — запускаем сразу
+    startAnimation();
+  }
+})();
+
+/* =========================================================
+   Подписка на рассылку + выдача промокода
+   ========================================================= */
+(function () {
+  const form = document.getElementById('subscribe-form');
+  const success = document.getElementById('subscribe-success');
+  const codeEl = document.getElementById('promo-code-value');
+  if (!form) return;
+
+  const PROMO_CODE = 'DRESS10';
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const emailInput = document.getElementById('subscribe-email');
+    const email = (emailInput?.value || '').trim();
+
+    if (!email.includes('@') || !email.includes('.')) {
+      alert('Введите корректный e-mail');
+      return;
+    }
+
+    // Сохраняем, что пользователь подписан
+    localStorage.setItem('dress_subscribed', '1');
+    localStorage.setItem('dress_promo', PROMO_CODE);
+
+    if (codeEl) codeEl.textContent = PROMO_CODE;
+    if (success) success.hidden = false;
+    form.reset();
+  });
+
+  // Если уже подписан — показываем промокод сразу
+  if (localStorage.getItem('dress_subscribed') === '1' && success && codeEl) {
+    codeEl.textContent = localStorage.getItem('dress_promo') || PROMO_CODE;
+    success.hidden = false;
+  }
+})();
+/* ================= История просмотров ================= */
+(function initRecentlyViewed() {
+  const VIEWED_KEY = 'viewed';
+  const MAX_VIEWED = 8;
+
+  function readViewed() {
+    try {
+      return JSON.parse(localStorage.getItem(VIEWED_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeViewed(list) {
+    localStorage.setItem(VIEWED_KEY, JSON.stringify(list));
+  }
+
+  // 1. Запись текущего товара при открытии страницы product-*.html
+  function trackCurrentProduct() {
+    const path = location.pathname.split('/').pop() || '';
+    if (!path.startsWith('product-')) return;
+
+    const btn = document.querySelector('.cart-add');
+    if (!btn) return;
+
+    const item = {
+      name: btn.dataset.name || '',
+      price: Number(btn.dataset.price) || 0,
+      image: btn.dataset.image || '',
+      link: btn.dataset.link || path,
+      ts: Date.now()
+    };
+    if (!item.name) return;
+
+    let viewed = readViewed();
+    viewed = viewed.filter(v => v.link !== item.link);
+    viewed.unshift(item);
+    viewed = viewed.slice(0, MAX_VIEWED);
+    writeViewed(viewed);
+  }
+
+  // 2. Рендер блока «Вы недавно смотрели»
+  function renderViewed() {
+    const section = document.getElementById('recently-viewed');
+    const grid = document.getElementById('recently-viewed-grid');
+    if (!section || !grid) return;
+
+    const viewed = readViewed();
+    if (!viewed.length) {
+      section.hidden = true;
+      return;
+    }
+
+    // Не показываем текущий товар, если мы на его странице
+    const currentPath = location.pathname.split('/').pop() || '';
+    const items = viewed.filter(v => v.link !== currentPath).slice(0, 4);
+    if (!items.length) {
+      section.hidden = true;
+      return;
+    }
+
+    section.hidden = false;
+    grid.innerHTML = items.map(v => `
+      <article class="product-card">
+        <div class="product-card__image-wrapper">
+          <img src="${v.image}" alt="${v.name}" width="256" height="256"
+               loading="lazy" class="product-card__image">
+        </div>
+        <div class="product-card__content">
+          <h3 class="product-card__title">${v.name}</h3>
+          <p class="product-card__price">Цена: ${v.price} руб.</p>
+          <div class="product-card__actions">
+            <a class="button button--primary product-card__button"
+               href="${v.link}">Подробнее</a>
+            <button class="button button--secondary cart-add"
+                    data-name="${v.name}"
+                    data-price="${v.price}"
+                    data-image="${v.image}"
+                    data-link="${v.link}"
+                    type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // 3. Кнопка «Очистить историю» (опционально)
+  function initClearButton() {
+    const btn = document.getElementById('clear-viewed');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      localStorage.removeItem(VIEWED_KEY);
+      renderViewed();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    trackCurrentProduct();
+    renderViewed();
+    initClearButton();
   });
 })();

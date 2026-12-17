@@ -707,6 +707,7 @@ body.dark-theme {
   padding: 4px 10px;
   transition: background 0.2s;
   color: var(--color-text);
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
@@ -1095,4 +1096,197 @@ body.dark-theme {
 .cart-link[aria-current="page"] {
   border-color: var(--color-primary);
   color: var(--color-primary);
+}
+
+/* ===================================
+   Global site search
+   =================================== */
+.site-search {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 360px;
+  min-width: 160px;
+}
+
+.site-search__input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.site-search__input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.site-search::before {
+  content: "🔍";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.site-search__results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  max-height: 360px;
+  overflow-y: auto;
+  z-index: 300;
+  display: none;
+}
+
+.site-search__results.is-open { display: block; }
+
+.site-search__group-title {
+  padding: 8px 14px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  letter-spacing: 0.5px;
+}
+
+.site-search__item {
+  display: block;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.site-search__item:last-child { border-bottom: none; }
+.site-search__item:hover { background: var(--color-surface-accent); }
+.site-search__item small {
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.site-search__empty {
+  padding: 14px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .site-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+    margin-top: 8px;
+  }
+}
+
+/* ===================================
+   Login modal
+   =================================== */
+.login-dialog {
+  width: min(100% - 32px, 420px);
+  padding: 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+.login-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+.login-dialog__title {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.login-dialog__tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.login-dialog__tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.login-dialog__tab.is-active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.login-dialog__pane { display: none; }
+.login-dialog__pane.is-active { display: block; }
+
+.login-dialog__hint {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-top: 8px;
+}
+
+.stat-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(143, 174, 155, 0.25);
+}
+
+/* ===================================
+   Промокод-баннер на главной
+   =================================== */
+.promo-banner {
+  padding: 32px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-surface-accent), var(--color-surface));
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+.promo-banner__text h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.promo-banner__text p {
+  margin: 0 0 16px;
+  color: var(--color-muted);
+}
+.promo-banner .subscribe-form {
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.promo-banner .subscribe-form__success {
+  margin-top: 14px;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.promo-row {
+  padding: 12px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+#recently-viewed .products-grid {
+  margin-top: 24px;
 }

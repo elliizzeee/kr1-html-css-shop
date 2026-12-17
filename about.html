@@ -27,16 +27,22 @@
         <span>DRESS</span>
       </a>
 
+      <div class="site-search" id="site-search">
+        <input class="site-search__input" id="site-search-input" type="search"
+               placeholder="Поиск по сайту..." aria-label="Поиск по сайту" autocomplete="off">
+        <div class="site-search__results" id="site-search-results"></div>
+      </div>
+
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="about.html" aria-current="page">О нас</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
 
-      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+      <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
@@ -44,6 +50,9 @@
         <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
           <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
         </button>
+        <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
+          <span aria-hidden="true">👤</span>
+        </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
@@ -103,6 +112,8 @@
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
           <li><a href="contacts.html" style="color: #ccc; text-decoration: none;">Контакты</a></li>
+          <li><a href="profile.html" style="color: #ccc; text-decoration: none;">Профиль</a></li>
+          <li><a href="reviews-master.html" style="color: #ccc; text-decoration: none;">Мастер отзывов</a></li>
         </ul>
       </div>
 
@@ -121,5 +132,50 @@
   </footer>
 
   <button class="scroll-top" id="scroll-top" type="button" aria-label="Наверх">Наверх</button>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+    <h2 class="login-dialog__title" id="login-dialog-title">Личный кабинет</h2>
+    <div class="login-dialog__tabs">
+      <button class="login-dialog__tab is-active" data-login-tab="login" type="button">Вход</button>
+      <button class="login-dialog__tab" data-login-tab="register" type="button">Регистрация</button>
+    </div>
+    <div class="login-dialog__pane is-active" id="login-pane-login">
+      <form id="login-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-email">E-mail</label>
+          <input class="order-form__input" id="login-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-password">Пароль</label>
+          <input class="order-form__input" id="login-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Войти</button>
+        </div>
+      </form>
+    </div>
+    <div class="login-dialog__pane" id="login-pane-register">
+      <form id="register-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-name">Имя</label>
+          <input class="order-form__input" id="register-name" name="name" type="text" placeholder="Введите ваше имя" required minlength="2">
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-email">E-mail</label>
+          <input class="order-form__input" id="register-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-password">Пароль</label>
+          <input class="order-form__input" id="register-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Зарегистрироваться</button>
+        </div>
+      </form>
+    </div>
+    <p class="login-dialog__hint">Данные хранятся локально в браузере (демо).</p>
+  </dialog>
 </body>
 </html>

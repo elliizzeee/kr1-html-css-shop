@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "name": "бла",
+    "phone": "+7 (000) 000-00-00",
+    "email": "blabla@mail.ru",
+    "address": "",
+    "delivery": "0",
+    "payment": "cash",
+    "items": [
+      {
+        "name": "Топ",
+        "price": 999,
+        "qty": 1
+      }
+    ],
+    "total": 999,
+    "status": "Оформлен",
+    "created_at": "2026-12-16T00:14:02.1096987+03:00"
+  }
+]

@@ -36,7 +36,7 @@
         </ul>
       </nav>
 
-      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+      <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину" aria-current="page">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
@@ -44,6 +44,9 @@
         <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
           <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
         </button>
+        <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
+          <span aria-hidden="true">👤</span>
+        </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
@@ -118,7 +121,21 @@
           </div>
 
           <div style="border-top: 1px solid var(--color-border); padding-top: 16px; margin-bottom: 24px;">
+
+            <!-- Промокод -->
+            <div class="promo-row" style="margin-bottom: 16px;">
+              <label for="promo-input" style="display: block; margin-bottom: 6px; font-weight: bold;">Промокод</label>
+              <div style="display: flex; gap: 8px; max-width: 400px;">
+                <input type="text" id="promo-input" class="order-form__input" placeholder="Введите промокод (например, DRESS10)" style="flex-grow: 1;">
+                <button type="button" class="button button--secondary" id="promo-apply-btn">Применить</button>
+              </div>
+              <p id="promo-message" style="margin: 6px 0 0; font-size: 13px; color: var(--color-muted);"></p>
+            </div>
+
             <p style="margin: 0 0 8px 0; font-size: 16px;">Товары: <span id="cart-items-total">0</span> руб.</p>
+            <p style="margin: 0 0 8px 0; font-size: 16px;" id="promo-discount-row" hidden>
+              Скидка по промокоду: <span id="cart-promo-discount" style="color: var(--color-danger);">0</span> руб.
+            </p>
             <p style="margin: 0 0 16px 0; font-size: 16px;">Доставка: <span id="cart-delivery-cost">300</span> руб.</p>
             <p style="font-weight: bold; font-size: 24px; margin: 0;">Итого к оплате: <span id="cart-final-total">0</span> руб.</p>
           </div>
@@ -180,5 +197,97 @@
     </div>
     <ul class="favorites-panel__list" id="favorites-list"></ul>
   </div>
+  <script>
+  document.getElementById('checkout-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+
+    // Собираем товары из localStorage (так же, как их хранит main.js)
+    let cart = [];
+    try {
+      cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    } catch (err) {}
+
+    if (!cart.length) {
+      alert('Корзина пуста');
+      return;
+    }
+
+    const order = {
+      name: document.getElementById('checkout-name')?.value || '',
+      phone: document.getElementById('checkout-phone')?.value || '',
+      email: document.getElementById('checkout-email')?.value || '',
+      address: document.getElementById('checkout-address')?.value || '',
+      delivery: form.querySelector('input[name="delivery"]:checked')?.value || '',
+      payment: form.querySelector('input[name="payment"]:checked')?.value || '',
+      items: cart.map(i => ({
+        name: i.name,
+        price: Number(i.price) || 0,
+        qty: Number(i.qty) || 1
+      })),
+      total: cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0)
+    };
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order)
+      });
+      if (!res.ok) throw new Error('fail');
+      document.getElementById('order-success').style.display = 'block';
+      localStorage.removeItem('cart');
+      document.getElementById('cart-count').textContent = '0';
+      document.getElementById('cart-page-list').innerHTML = '';
+      document.getElementById('cart-page-summary').style.display = 'none';
+    } catch (err) {
+      alert('Не удалось отправить заказ. Проверьте, что Go-сервер запущен (http://localhost:8080).');
+    }
+  });
+  </script>
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+  <h2 class="login-dialog__title" id="login-dialog-title">Личный кабинет</h2>
+  <div class="login-dialog__tabs">
+    <button class="login-dialog__tab is-active" data-login-tab="login" type="button">Вход</button>
+    <button class="login-dialog__tab" data-login-tab="register" type="button">Регистрация</button>
+  </div>
+  <div class="login-dialog__pane is-active" id="login-pane-login">
+    <form id="login-form" novalidate>
+      <div class="order-form__field">
+        <label class="order-form__label" for="login-email">E-mail</label>
+        <input class="order-form__input" id="login-email" name="email" type="email" placeholder="example@mail.ru" required>
+      </div>
+      <div class="order-form__field">
+        <label class="order-form__label" for="login-password">Пароль</label>
+        <input class="order-form__input" id="login-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+      </div>
+      <div class="order-form__actions">
+        <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+        <button class="button button--primary" type="submit">Войти</button>
+      </div>
+    </form>
+  </div>
+    <div class="login-dialog__pane" id="login-pane-register">
+      <form id="register-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-name">Имя</label>
+          <input class="order-form__input" id="register-name" name="name" type="text" placeholder="Введите ваше имя" required minlength="2">
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-email">E-mail</label>
+          <input class="order-form__input" id="register-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-password">Пароль</label>
+          <input class="order-form__input" id="register-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Зарегистрироваться</button>
+        </div>
+      </form>
+    </div>
+    <p class="login-dialog__hint">Данные хранятся локально в браузере (демо).</p>
+  </dialog>
 </body>
 </html>

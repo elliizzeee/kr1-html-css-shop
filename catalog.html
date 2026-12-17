@@ -27,6 +27,12 @@
         <span>DRESS</span>
       </a>
 
+      <div class="site-search" id="site-search">
+        <input class="site-search__input" id="site-search-input" type="search"
+               placeholder="Поиск по сайту..." aria-label="Поиск по сайту" autocomplete="off">
+        <div class="site-search__results" id="site-search-results"></div>
+      </div>
+
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
@@ -36,7 +42,7 @@
         </ul>
       </nav>
 
-      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+      <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
@@ -44,6 +50,9 @@
         <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
           <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
         </button>
+        <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
+          <span aria-hidden="true">👤</span>
+        </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
@@ -62,50 +71,50 @@
 
   <section class="catalog-layout">
     <aside class="catalog-filters">
-      <h2>Фильтры</h2>
+      <details class="filters-details" open>
+        <summary class="filters-details__summary">Фильтры</summary>
 
-      <form class="filters-form" action="#" method="get">
-        <fieldset>
-          <legend>Категория</legend>
-          <label><input type="checkbox" name="category" value="all"> Все товары</label>
-          <label><input type="checkbox" name="category" value="popular"> Популярные</label>
-          <label><input type="checkbox" name="category" value="new"> Новинки</label>
-        </fieldset>
+        <form class="filters-form" action="#" method="get">
+          <fieldset>
+            <legend>Категория</legend>
+            <label><input type="checkbox" name="category" value="all"> Все товары</label>
+            <label><input type="checkbox" name="category" value="popular"> Популярные</label>
+            <label><input type="checkbox" name="category" value="new"> Новинки</label>
+          </fieldset>
 
-        <fieldset>
-          <legend>Цена</legend>
-          <label for="price-from">От</label>
-          <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-          <label for="price-to">До</label>
-          <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-        </fieldset>
+          <fieldset>
+            <legend>Цена</legend>
+            <label for="price-from">От</label>
+            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
+            <label for="price-to">До</label>
+            <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
+          </fieldset>
 
-        <fieldset>
-          <legend>Вид ткани</legend>
-          <label><input type="checkbox" class="fabric-filter" value="хлопок"> Хлопок</label>
-          <label><input type="checkbox" class="fabric-filter" value="лен"> Лен</label>
-          <label><input type="checkbox" class="fabric-filter" value="шерсть"> Шерсть</label>
-          <label><input type="checkbox" class="fabric-filter" value="деним"> Деним</label>
-          <label><input type="checkbox" class="fabric-filter" value="трикотаж"> Трикотаж</label>
-          <label><input type="checkbox" class="fabric-filter" value="полиэстер"> Полиэстер</label>
-        </fieldset>
+          <fieldset>
+            <legend>Вид ткани</legend>
+            <label><input type="checkbox" class="fabric-filter" value="хлопок"> Хлопок</label>
+            <label><input type="checkbox" class="fabric-filter" value="лен"> Лен</label>
+            <label><input type="checkbox" class="fabric-filter" value="шерсть"> Шерсть</label>
+            <label><input type="checkbox" class="fabric-filter" value="деним"> Деним</label>
+            <label><input type="checkbox" class="fabric-filter" value="трикотаж"> Трикотаж</label>
+            <label><input type="checkbox" class="fabric-filter" value="полиэстер"> Полиэстер</label>
+          </fieldset>
 
-        <fieldset>
-          <legend>Наличие</legend>
-          <label><input type="checkbox" id="instock-checkbox"> Только в наличии</label>
-          <label><input type="checkbox" id="discount-checkbox"> Со скидкой</label>
-        </fieldset>
+          <fieldset>
+            <legend>Наличие</legend>
+            <label><input type="checkbox" id="instock-checkbox"> Только в наличии</label>
+            <label><input type="checkbox" id="discount-checkbox"> Со скидкой</label>
+          </fieldset>
 
-        <button class="button button--primary" type="submit">Применить</button>
-      </form>
+          <button class="button button--primary" type="submit">Применить</button>
+        </form>
+      </details>
     </aside>
 
     <section class="catalog-products">
       <h2>Список товаров</h2>
 
       <div class="catalog-controls" style="margin-bottom: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px; background-color: var(--color-surface); border-radius: var(--radius-md);">
-        <input type="text" id="search-input" placeholder="Поиск по названию..." style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px; flex-grow: 1; min-width: 200px;">
-
         <label for="sort-price" style="font-weight: bold;">Сортировка:</label>
         <select id="sort-price" style="padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 16px;">
           <option value="default">По умолчанию</option>
@@ -180,7 +189,7 @@
             <h3 class="product-card__title">Топ</h3>
             <p class="product-card__description">Удобный топ для повседневной носки.</p>
             <p class="product-card__price">Цена: 999 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-top.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Топ"
@@ -206,7 +215,7 @@
             <h3 class="product-card__title">Юбка</h3>
             <p class="product-card__description">Летняя юбка свободного кроя.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-skirt.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Юбка"
@@ -235,7 +244,7 @@
               <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
             </p>
             <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-jeans.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Джинсы"
@@ -260,7 +269,7 @@
             <h3 class="product-card__title">Шорты</h3>
             <p class="product-card__description">Спортивные шорты.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-shorts.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Шорты"
@@ -285,7 +294,7 @@
             <h3 class="product-card__title">Носки</h3>
             <p class="product-card__description">Хлопковые носки (3 пары).</p>
             <p class="product-card__price">Цена: 500 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-socks.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Носки"
@@ -310,7 +319,7 @@
             <h3 class="product-card__title">Рубашка</h3>
             <p class="product-card__description">Классическая рубашка.</p>
             <p class="product-card__price">Цена: 3500 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-shirt.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Рубашка"
@@ -335,7 +344,7 @@
             <h3 class="product-card__title">Лонгслив</h3>
             <p class="product-card__description">Лонгслив с длинным рукавом.</p>
             <p class="product-card__price">Цена: 2300 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-longsleeve.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Лонгслив"
@@ -360,7 +369,7 @@
             <h3 class="product-card__title">Кардиган</h3>
             <p class="product-card__description">Теплый вязаный кардиган.</p>
             <p class="product-card__price">Цена: 3000 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-cardigan.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Кардиган"
@@ -386,7 +395,7 @@
             <h3 class="product-card__title">Футболка</h3>
             <p class="product-card__description">Базовая футболка.</p>
             <p class="product-card__price">Цена: 1400 руб.</p>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-tshirt.html">Подробнее</a>
               <button class="button button--secondary cart-add"
                       data-name="Футболка"
@@ -425,6 +434,8 @@
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
           <li><a href="contacts.html" style="color: #ccc; text-decoration: none;">Контакты</a></li>
+          <li><a href="profile.html" style="color: #ccc; text-decoration: none;">Профиль</a></li>
+          <li><a href="reviews-master.html" style="color: #ccc; text-decoration: none;">Мастер отзывов</a></li>
         </ul>
       </div>
 
@@ -449,5 +460,50 @@
     </div>
     <ul class="favorites-panel__list" id="favorites-list"></ul>
   </div>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+    <h2 class="login-dialog__title" id="login-dialog-title">Личный кабинет</h2>
+    <div class="login-dialog__tabs">
+      <button class="login-dialog__tab is-active" data-login-tab="login" type="button">Вход</button>
+      <button class="login-dialog__tab" data-login-tab="register" type="button">Регистрация</button>
+    </div>
+    <div class="login-dialog__pane is-active" id="login-pane-login">
+      <form id="login-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-email">E-mail</label>
+          <input class="order-form__input" id="login-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-password">Пароль</label>
+          <input class="order-form__input" id="login-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Войти</button>
+        </div>
+      </form>
+    </div>
+    <div class="login-dialog__pane" id="login-pane-register">
+      <form id="register-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-name">Имя</label>
+          <input class="order-form__input" id="register-name" name="name" type="text" placeholder="Введите ваше имя" required minlength="2">
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-email">E-mail</label>
+          <input class="order-form__input" id="register-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-password">Пароль</label>
+          <input class="order-form__input" id="register-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Зарегистрироваться</button>
+        </div>
+      </form>
+    </div>
+    <p class="login-dialog__hint">Данные хранятся локально в браузере (демо).</p>
+  </dialog>
 </body>
 </html>

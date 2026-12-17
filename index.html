@@ -27,16 +27,22 @@
         <span>DRESS</span>
       </a>
 
+      <div class="site-search" id="site-search">
+        <input class="site-search__input" id="site-search-input" type="search"
+               placeholder="Поиск по сайту..." aria-label="Поиск по сайту" autocomplete="off">
+        <div class="site-search__results" id="site-search-results"></div>
+      </div>
+
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html" aria-current="page">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
 
-      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+      <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
@@ -44,6 +50,9 @@
         <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
           <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
         </button>
+        <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
+          <span aria-hidden="true">👤</span>
+        </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
@@ -59,24 +68,42 @@
       </p>
       <a class="button button--primary" href="#popular" style="margin-top: 16px; display: inline-block; padding: 12px 24px; font-size: 16px; font-weight: bold;">Перейти к товарам</a>
     </section>
+    <!-- 5. ПОДПИСКА НА НОВОСТИ + ПРОМОКОД -->
+    <section class="section subscribe-section" id="subscribe">
+      <div class="promo-banner">
+        <div class="promo-banner__text">
+          <h2>Подпишитесь на рассылку — получите промокод на первый заказ</h2>
+          <p>Скидка <strong>10%</strong> на первую покупку. Промокод придёт сразу после подписки.</p>
+        </div>
+        <form class="subscribe-form" id="subscribe-form" novalidate>
+          <input class="subscribe-form__input" type="email" id="subscribe-email"
+                placeholder="Ваш e-mail" aria-label="E-mail для подписки" required>
+          <button class="button button--primary" type="submit">Получить промокод</button>
+        </form>
+        <p class="subscribe-form__success" id="subscribe-success" hidden>
+          Спасибо! Ваш промокод: <strong id="promo-code-value">DRESS10</strong>.
+          Примените его в корзине.
+        </p>
+      </div>
+    </section>
 
-    <section class="section stats-section" style="text-align: center;">
+    <section class="section stats-section" id="stats" style="text-align: center;">
       <h2>DRESS в цифрах</h2>
       <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 32px;">
         <div class="stat-card" style="padding: 24px; background: var(--color-surface); border-radius: var(--radius-lg);">
-          <div style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">10K+</div>
+          <div class="stat-num" data-target="10000" data-suffix="+" style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">0</div>
           <div style="font-weight: bold; margin-top: 8px;">Довольных клиентов</div>
         </div>
         <div class="stat-card" style="padding: 24px; background: var(--color-surface); border-radius: var(--radius-lg);">
-          <div style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">5 лет</div>
+          <div class="stat-num" data-target="5" data-suffix=" лет" style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">0</div>
           <div style="font-weight: bold; margin-top: 8px;">На рынке одежды</div>
         </div>
         <div class="stat-card" style="padding: 24px; background: var(--color-surface); border-radius: var(--radius-lg);">
-          <div style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">100%</div>
+          <div class="stat-num" data-target="100" data-suffix="%" style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">0</div>
           <div style="font-weight: bold; margin-top: 8px;">Натуральные ткани</div>
         </div>
         <div class="stat-card" style="padding: 24px; background: var(--color-surface); border-radius: var(--radius-lg);">
-          <div style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">24/7</div>
+          <div class="stat-num" data-target="24" data-suffix="/7" style="font-size: 42px; font-weight: 900; color: var(--color-primary-dark);">0</div>
           <div style="font-weight: bold; margin-top: 8px;">Поддержка клиентов</div>
         </div>
       </div>
@@ -103,12 +130,14 @@
                  alt="Женский топ свободного кроя из хлопка, белого цвета, на модели"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
-          <h3 class="product-card__title">Топ</h3>
-          <p class="product-card__description">Краткое описание товара.</p>
-          <p class="product-card__price">Цена: 999 руб.</p>
-          <div style="display: flex; gap: 10px; margin-top: 15px;">
-            <a class="button button--primary product-card__button" href="product-top.html">Подробнее</a>
-            <button class="button button--secondary cart-add" data-name="Топ" data-price="999" data-image="images/топ.png" data-link="product-top.html" type="button">В корзину</button>
+          <div class="product-card__content">
+            <h3 class="product-card__title">Топ</h3>
+            <p class="product-card__description">Краткое описание товара.</p>
+            <p class="product-card__price">Цена: 999 руб.</p>
+            <div class="product-card__actions">
+              <a class="button button--primary product-card__button" href="product-top.html">Подробнее</a>
+              <button class="button button--secondary cart-add" data-name="Топ" data-price="999" data-image="images/топ.png" data-link="product-top.html" type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
@@ -118,12 +147,14 @@
                  alt="Летняя женская юбка свободного кроя из льна, бежевого цвета"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
-          <h3 class="product-card__title">Юбка</h3>
-          <p class="product-card__description">Краткое описание товара.</p>
-          <p class="product-card__price">Цена: 1500 руб.</p>
-          <div style="display: flex; gap: 10px; margin-top: 15px;">
-            <a class="button button--primary product-card__button" href="product-skirt.html">Подробнее</a>
-            <button class="button button--secondary cart-add" data-name="Юбка" data-price="1500" data-image="images/юбка.png" data-link="product-skirt.html" type="button">В корзину</button>
+          <div class="product-card__content">
+            <h3 class="product-card__title">Юбка</h3>
+            <p class="product-card__description">Краткое описание товара.</p>
+            <p class="product-card__price">Цена: 1500 руб.</p>
+            <div class="product-card__actions">
+              <a class="button button--primary product-card__button" href="product-skirt.html">Подробнее</a>
+              <button class="button button--secondary cart-add" data-name="Юбка" data-price="1500" data-image="images/юбка.png" data-link="product-skirt.html" type="button">В корзину</button>
+            </div>
           </div>
         </article>
 
@@ -133,35 +164,30 @@
                  alt="Классические синие джинсы прямого кроя с высокой посадкой"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
-          <h3 class="product-card__title">Джинсы</h3>
-          <p class="product-card__description">Краткое описание товара.</p>
-          <p class="product-card__price">
-            <span style="text-decoration: line-through; color: var(--color-muted); font-size: 14px;">4000 руб.</span>
-            <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
-          </p>
-          <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>
-          <div style="display: flex; gap: 10px; margin-top: 15px;">
-            <a class="button button--primary product-card__button" href="product-jeans.html">Подробнее</a>
-            <button class="button button--secondary cart-add" data-name="Джинсы" data-price="3600" data-image="images/джинсы.png" data-link="product-jeans.html" type="button">В корзину</button>
+          <div class="product-card__content">
+            <h3 class="product-card__title">Джинсы</h3>
+            <p class="product-card__description">Краткое описание товара.</p>
+            <p class="product-card__price">
+              <span style="text-decoration: line-through; color: var(--color-muted); font-size: 14px;">4000 руб.</span>
+              <span style="color: var(--color-danger); font-weight: bold; font-size: 18px;">3600 руб.</span>
+            </p>
+            <p class="product-card__discount" style="color: var(--color-danger); font-size: 13px; margin-top: -8px; margin-bottom: 8px;">Скидка 10%</p>
+            <div class="product-card__actions">
+              <a class="button button--primary product-card__button" href="product-jeans.html">Подробнее</a>
+              <button class="button button--secondary cart-add" data-name="Джинсы" data-price="3600" data-image="images/джинсы.png" data-link="product-jeans.html" type="button">В корзину</button>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section" id="map">
-      <h2>Мы на карте</h2>
-      <p style="margin-bottom: 16px;">Наш магазин находится по адресу: г. Москва, ул. Модная, д. 1. Ждем вас!</p>
-      <div style="width: 100%; height: 400px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border);">
-        <iframe
-          src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&z=14&pt=37.617635,55.755814,pm2rdm"
-          width="100%"
-          height="100%"
-          frameborder="0"
-          allowfullscreen="true"
-          style="border: none;"
-          title="Карта расположения магазина DRESS">
-        </iframe>
+    <section class="section" id="recently-viewed" hidden>
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <h2 style="margin: 0;">Вы недавно смотрели</h2>
+        <button class="button button--secondary" id="clear-viewed" type="button"
+                style="padding: 8px 16px; font-size: 14px;">Очистить историю</button>
       </div>
+      <div class="products-grid" id="recently-viewed-grid" style="margin-top: 24px;"></div>
     </section>
 
     <aside class="aside-info">
@@ -224,6 +250,8 @@
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
           <li><a href="contacts.html" style="color: #ccc; text-decoration: none;">Контакты</a></li>
+          <li><a href="profile.html" style="color: #ccc; text-decoration: none;">Профиль</a></li>
+          <li><a href="reviews-master.html" style="color: #ccc; text-decoration: none;">Мастер отзывов</a></li>
         </ul>
       </div>
 
@@ -338,6 +366,51 @@
         <button class="button button--primary" type="submit">Отправить вопрос</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-dialog-title">
+    <h2 class="login-dialog__title" id="login-dialog-title">Личный кабинет</h2>
+    <div class="login-dialog__tabs">
+      <button class="login-dialog__tab is-active" data-login-tab="login" type="button">Вход</button>
+      <button class="login-dialog__tab" data-login-tab="register" type="button">Регистрация</button>
+    </div>
+    <div class="login-dialog__pane is-active" id="login-pane-login">
+      <form id="login-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-email">E-mail</label>
+          <input class="order-form__input" id="login-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="login-password">Пароль</label>
+          <input class="order-form__input" id="login-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Войти</button>
+        </div>
+      </form>
+    </div>
+    <div class="login-dialog__pane" id="login-pane-register">
+      <form id="register-form" novalidate>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-name">Имя</label>
+          <input class="order-form__input" id="register-name" name="name" type="text" placeholder="Введите ваше имя" required minlength="2">
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-email">E-mail</label>
+          <input class="order-form__input" id="register-email" name="email" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="register-password">Пароль</label>
+          <input class="order-form__input" id="register-password" name="password" type="password" placeholder="••••••••" required minlength="4">
+        </div>
+        <div class="order-form__actions">
+          <button class="button button--secondary" type="button" data-close-login>Закрыть</button>
+          <button class="button button--primary" type="submit">Зарегистрироваться</button>
+        </div>
+      </form>
+    </div>
+    <p class="login-dialog__hint">Данные хранятся локально в браузере (демо).</p>
   </dialog>
 
   <p class="success-message" id="success-message" hidden>Форма успешно отправлена!</p>
