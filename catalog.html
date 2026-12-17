@@ -3,10 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров DRESS.">
+  <meta name="description" content="Каталог товаров DRESS: топы, юбки, джинсы, шорты, рубашки, кардиганы и аксессуары из натуральных тканей.">
   <title>Каталог товаров – DRESS</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .site-header__inner {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+    .site-nav, .site-nav__list {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 14px !important;
+      align-items: center !important;
+    }
+    .site-search { flex: 1 1 200px !important; min-width: 100px !important; }
+    .site-header__actions { flex: 0 0 auto !important; display: flex !important; gap: 8px !important; margin-left: auto !important; }
+
+    .product-card__actions {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    .product-card__actions .button {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      width: auto !important;
+      white-space: nowrap !important;
+    }
+  </style>
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -43,17 +73,17 @@
       </nav>
 
       <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
+        </button>
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
         </a>
-        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
-          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
-        </button>
         <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
           <span aria-hidden="true">👤</span>
         </a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
   </header>
@@ -66,7 +96,7 @@
 
   <section class="section">
     <h1>Каталог товаров</h1>
-    <p>На этой странице представлен каталог стильной одежды от DRESS.</p>
+    <p>На этой странице представлен каталог стильной одежды от DRESS: базовые вещи на каждый день из натуральных тканей — хлопка, льна, шерсти и денима.</p>
   </section>
 
   <section class="catalog-layout">
@@ -182,7 +212,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/топ.png"
-                 alt="Женский топ свободного кроя из хлопка, белого цвета, на модели"
+                 alt="Белый женский топ свободного кроя из натурального хлопка, с короткими рукавами, на модели"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -208,12 +238,12 @@
           <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
             <img src="images/юбка.png"
-                 alt="Летняя женская юбка свободного кроя из льна, бежевого цвета"
+                 alt="Летняя женская юбка свободного кроя из льна бежевого цвета, длина миди"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
             <h3 class="product-card__title">Юбка</h3>
-            <p class="product-card__description">Летняя юбка свободного кроя.</p>
+            <p class="product-card__description">Летняя юбка свободного кроя. Лён.</p>
             <p class="product-card__price">Цена: 1500 руб.</p>
             <div class="product-card__actions">
               <a class="button button--primary product-card__button" href="product-skirt.html">Подробнее</a>
@@ -233,7 +263,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/джинсы.png"
-                 alt="Классические синие джинсы прямого кроя с высокой посадкой"
+                 alt="Классические синие джинсы прямого кроя с высокой посадкой из плотного денима"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -262,7 +292,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/шорты.png"
-                 alt="Спортивные шорты из полиэстера, тёмно-синего цвета"
+                 alt="Спортивные шорты тёмно-синего цвета из полиэстера, на резинке, для бега и тренировок"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -287,7 +317,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/носки.png"
-                 alt="Набор хлопковых носков, 3 пары, белого цвета"
+                 alt="Набор белых хлопковых носков, 3 пары, с мягкой резинкой"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -312,7 +342,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/рубашка.png"
-                 alt="Классическая женская рубашка из хлопка, приталенного кроя"
+                 alt="Классическая женская рубашка из хлопка приталенного кроя, с длинным рукавом и воротником"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -337,7 +367,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/лонгслив.png"
-                 alt="Лонгслив с длинным рукавом из хлопка, серого цвета"
+                 alt="Серый лонгслив с длинным рукавом из хлопка, свободный крой"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -362,7 +392,7 @@
           </button>
           <div class="product-card__image-wrapper">
             <img src="images/кардиган.png"
-                 alt="Тёплый вязаный кардиган крупной вязки, молочного цвета, с пуговицами"
+                 alt="Тёплый вязаный кардиган крупной вязки молочного цвета с пуговицами и накладными карманами"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -388,7 +418,7 @@
           <span class="product-card__badge" style="background-color: #666;">Нет в наличии</span>
           <div class="product-card__image-wrapper">
             <img src="images/футболка.png"
-                 alt="Базовая женская футболка из хлопка, белого цвета"
+                 alt="Базовая белая женская футболка из хлопка, свободный крой, короткие рукава"
                  width="256" height="256" loading="lazy" class="product-card__image">
           </div>
           <div class="product-card__content">
@@ -434,8 +464,7 @@
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
           <li><a href="contacts.html" style="color: #ccc; text-decoration: none;">Контакты</a></li>
-          <li><a href="profile.html" style="color: #ccc; text-decoration: none;">Профиль</a></li>
-          <li><a href="reviews-master.html" style="color: #ccc; text-decoration: none;">Мастер отзывов</a></li>
+
         </ul>
       </div>
 

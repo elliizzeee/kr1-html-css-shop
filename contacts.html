@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Контактная информация DRESS.">
+  <meta name="description" content="Контактная информация DRESS: адрес, режим работы, телефон, e-mail и Telegram.">
   <title>Контакты – DRESS</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -43,17 +43,17 @@
       </nav>
 
       <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
+        </button>
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
         </a>
-        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
-          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
-        </button>
         <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
           <span aria-hidden="true">👤</span>
         </a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
   </header>
@@ -66,18 +66,102 @@
 
     <section class="section">
       <h1>Контакты</h1>
-      <p>Здесь размещается контактная информация магазина DRESS.</p>
-      <ul>
-        <li><span aria-hidden="true">📞</span> Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
-        <li><span aria-hidden="true">✉️</span> E-mail: <a href="mailto:info@dress-shop.ru">info@dress-shop.ru</a></li>
-        <li><span aria-hidden="true">📍</span> Адрес: г. Москва, ул. Модная, д. 1</li>
+      <p>Мы всегда рады помочь: подскажем с размером, оформим заказ, подберём образ и ответим на вопросы о доставке. Связаться с нами можно любым удобным способом ниже.</p>
+    </section>
+
+    <!-- Контактные данные в порядке футера -->
+    <section class="section" id="contacts-info">
+      <h2>Наши контакты</h2>
+      <ul class="advantages-list">
+        <li>
+          <span aria-hidden="true">📍</span>
+          <strong>Адрес:</strong> г. Москва, ул. Модная, д. 1<br>
+          <span style="color: var(--color-muted); font-size: 14px;">Шоурум и пункт самовывоза — вход со стороны двора, 1 этаж.</span>
+        </li>
+        <li>
+          <span aria-hidden="true">🕒</span>
+          <strong>Режим работы:</strong> ежедневно с 10:00 до 21:00<br>
+          <span style="color: var(--color-muted); font-size: 14px;">Без выходных и праздников. Последний заказ принимаем в 20:30.</span>
+        </li>
+        <li>
+          <span aria-hidden="true">📞</span>
+          <strong>Телефон:</strong> <a href="tel:+79000000000">+7 (900) 000-00-00</a><br>
+          <span style="color: var(--color-muted); font-size: 14px;">Звонки принимаем ежедневно с 10:00 до 21:00. Также доступен WhatsApp.</span>
+        </li>
+        <li>
+          <span aria-hidden="true">✉️</span>
+          <strong>E-mail:</strong> <a href="mailto:info@dress-shop.ru">info@dress-shop.ru</a><br>
+          <span style="color: var(--color-muted); font-size: 14px;">Отвечаем в течение одного рабочего дня. Для вопросов по заказам указывайте номер заказа.</span>
+        </li>
+        <li>
+          <span aria-hidden="true">✈️</span>
+          <strong>Telegram:</strong> <a href="https://t.me/dress_shop" target="_blank" rel="noopener">@dress_shop</a><br>
+          <span style="color: var(--color-muted); font-size: 14px;">Самый быстрый способ связи: онлайн-консультации, статусы заказов, новинки и акции.</span>
+        </li>
       </ul>
     </section>
 
+    <!-- Как добраться -->
+    <section class="section" id="how-to-get">
+      <h2>Как добраться</h2>
+      <ul class="advantages-list">
+        <li><strong>На метро:</strong> станция «Модная» (выход № 2), далее 5 минут пешком по прямой до дома № 1.</li>
+        <li><strong>На автомобиле:</strong> бесплатная парковка для клиентов во дворе (2 места), въезд с ул. Модной.</li>
+        <li><strong>На автобусе:</strong> остановка «Улица Модная» — автобусы № 12, 45, 78.</li>
+      </ul>
+    </section>
+
+    <!-- Карта -->
+    <section class="section" id="map">
+      <h2>Мы на карте</h2>
+      <p>Адрес: <strong>г. Москва, ул. Модная, д. 1</strong>. Режим работы: ежедневно с 10:00 до 21:00.</p>
+
+      <div style="margin-top: 16px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border);">
+        <iframe
+          title="Карта: DRESS, г. Москва, ул. Модная, д. 1"
+          src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%2C%20%D0%B4%D0%BE%D0%BC%201&z=14"
+          width="100%"
+          height="360"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          style="border: 0; display: block;">
+        </iframe>
+      </div>
+
+      <p style="margin-top: 12px; font-size: 14px; color: var(--color-muted);">
+        Если карта не загрузилась (нет доступа к внешним сервисам) — откройте адрес в Яндекс.Картах вручную:
+        <a href="https://yandex.ru/maps/?text=Москва,%20улица%20Модная,%20дом%201" target="_blank" rel="noopener">ссылка на карту</a>.
+      </p>
+    </section>
+
+    <!-- Обратная связь -->
     <section class="section" id="feedback">
       <h2>Обратная связь</h2>
-      <p>Для отправки заявки используйте форму в модальном окне на главной странице.</p>
-      <a class="button button--primary" href="index.html#contacts" style="margin-top: 16px; display: inline-block; padding: 12px 24px; font-size: 16px; font-weight: bold;">Перейти к форме</a>
+      <p>Есть вопрос по заказу, доставке или размеру? Напишите нам — мы свяжемся с вами и поможем. Для срочных вопросов лучше звонить или писать в Telegram.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+        <a class="button button--primary" href="index.html#questions" style="padding: 12px 24px; font-size: 16px; font-weight: bold;">Написать нам</a>
+        <a class="button button--secondary" href="tel:+79000000000" style="padding: 12px 24px; font-size: 16px; font-weight: bold;">Позвонить</a>
+      </div>
+    </section>
+
+    <!-- Реквизиты -->
+    <section class="section" id="requisites">
+      <h2>Реквизиты</h2>
+      <div class="table-wrapper">
+        <table class="specs-table">
+          <caption>Информация для юрлиц и оплаты по счёту</caption>
+          <thead>
+            <tr><th>Параметр</th><th>Значение</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Наименование</td><td>ООО «DRESS»</td></tr>
+            <tr><td>ИНН / КПП</td><td>7700000000 / 770001001</td></tr>
+            <tr><td>Юридический адрес</td><td>г. Москва, ул. Модная, д. 1</td></tr>
+            <tr><td>Банк</td><td>ПАО «Банк»</td></tr>
+            <tr><td>Расчётный счёт</td><td>40702810000000000000</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
@@ -104,8 +188,6 @@
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
           <li><a href="contacts.html" style="color: #ccc; text-decoration: none;">Контакты</a></li>
-          <li><a href="profile.html" style="color: #ccc; text-decoration: none;">Профиль</a></li>
-          <li><a href="reviews-master.html" style="color: #ccc; text-decoration: none;">Мастер отзывов</a></li>
         </ul>
       </div>
 

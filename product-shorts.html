@@ -35,15 +35,18 @@
         </ul>
       </nav>
 
-      <div style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+      <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
+        </button>
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
         </a>
-        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
-          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
-        </button>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+        <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
+          <span aria-hidden="true">👤</span>
+        </a>
       </div>
     </div>
   </header>

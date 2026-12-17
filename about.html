@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="О бренде одежды DRESS.">
+  <meta name="description" content="О бренде одежды DRESS: история, миссия, ценности, команда и контакты.">
   <title>О нас – DRESS</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -43,17 +43,17 @@
       </nav>
 
       <div class="site-header__actions" style="display: flex; gap: 8px; margin-left: auto; align-items: center;">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
+        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
+          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
+        </button>
         <a class="cart-link" href="cart.html" aria-label="Перейти в корзину">
           <span aria-hidden="true">🛒</span>
           <span id="cart-count">0</span>
         </a>
-        <button class="favorites-btn" id="favorites-btn" type="button" aria-label="Открыть избранное">
-          <span aria-hidden="true">❤️</span> <span id="favorites-count" class="favorites-count">0</span>
-        </button>
         <a class="profile-link" href="profile.html" aria-label="Личный кабинет">
           <span aria-hidden="true">👤</span>
         </a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить на тёмную тему">🌙</button>
       </div>
     </div>
   </header>
@@ -64,28 +64,145 @@
       <span class="breadcrumbs__current">О нас</span>
     </nav>
 
+    <!-- ===== Вступление ===== -->
     <section class="section">
       <h1>О нашем магазине</h1>
-      <p>Добро пожаловать в <strong>DRESS</strong> — магазин качественной и стильной одежды.</p>
+      <p>Добро пожаловать в <strong>DRESS</strong> — магазин качественной и стильной одежды. Мы создаём базовые вещи, которые легко сочетаются между собой и служат не один сезон.</p>
+      <p>Бренд основан в 2019 году и с тех пор вырос из небольшой мастерской в полноценный интернет-магазин с доставкой по всей России. Наша команда сама тестирует каждую модель, прежде чем она попадёт в каталог.</p>
     </section>
 
+    <!-- ===== Миссия ===== -->
     <section class="section">
       <h2>Наша миссия</h2>
       <p>Мы верим, что одежда должна быть не только красивой, но и удобной. Наша цель — помочь вам найти базовые вещи, которые прослужат долгие годы. Мы тщательно отбираем ткани и следим за качеством пошива.</p>
+      <p>Мы против «одноразовой» моды: наши коллекции небольшие, но продуманные. Каждая вещь проектируется так, чтобы её можно было носить в офис, на прогулку и в поездку.</p>
     </section>
 
+    <!-- ===== Ценности ===== -->
     <section class="section">
       <h2>Почему мы?</h2>
       <ul class="advantages-list">
         <li><strong>Качество:</strong> только натуральные и износостойкие материалы.</li>
         <li><strong>Стиль:</strong> актуальные фасоны на каждый день.</li>
         <li><strong>Забота:</strong> помогаем с выбором размера и всегда на связи.</li>
+        <li><strong>Честность:</strong> указываем реальный состав и страну производства.</li>
+      </ul>
+
+      <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 24px;">
+        <div class="stat-card" style="padding: 20px; background: var(--color-surface); border-radius: var(--radius-lg); text-align: center;">
+          <div style="font-size: 32px; font-weight: 900; color: var(--color-primary-dark);">2019</div>
+          <div style="font-weight: bold; margin-top: 6px;">Год основания</div>
+        </div>
+        <div class="stat-card" style="padding: 20px; background: var(--color-surface); border-radius: var(--radius-lg); text-align: center;">
+          <div style="font-size: 32px; font-weight: 900; color: var(--color-primary-dark);">12 000+</div>
+          <div style="font-weight: bold; margin-top: 6px;">Заказов доставлено</div>
+        </div>
+        <div class="stat-card" style="padding: 20px; background: var(--color-surface); border-radius: var(--radius-lg); text-align: center;">
+          <div style="font-size: 32px; font-weight: 900; color: var(--color-primary-dark);">4,8 / 5</div>
+          <div style="font-weight: bold; margin-top: 6px;">Средняя оценка</div>
+        </div>
+        <div class="stat-card" style="padding: 20px; background: var(--color-surface); border-radius: var(--radius-lg); text-align: center;">
+          <div style="font-size: 32px; font-weight: 900; color: var(--color-primary-dark);">24 / 7</div>
+          <div style="font-weight: bold; margin-top: 6px;">Поддержка клиентов</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== История ===== -->
+    <section class="section">
+      <h2>Наша история</h2>
+      <div class="table-wrapper">
+        <table class="specs-table">
+          <caption>Ключевые этапы развития DRESS</caption>
+          <thead>
+            <tr><th>Год</th><th>Событие</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2019</td><td>Открытие первой мастерской в Москве, первые 20 моделей базовой коллекции.</td></tr>
+            <tr><td>2021</td><td>Запуск интернет-магазина и доставки по всей России.</td></tr>
+            <tr><td>2023</td><td>Расширение каталога: верхняя одежда, трикотаж, аксессуары.</td></tr>
+            <tr><td>2025</td><td>Более 10 000 довольных клиентов и собственная служба поддержки.</td></tr>
+            <tr><td>2026</td><td>Обновление сайта: личный кабинет, избранное, история просмотров и сравнение товаров.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Как мы работаем ===== -->
+    <section class="section">
+      <h2>Как мы работаем</h2>
+      <ol style="line-height: 2; padding-left: 20px;">
+        <li><strong>Отбираем ткани.</strong> Работаем только с проверенными поставщиками натуральных и износостойких материалов.</li>
+        <li><strong>Шьём небольшими партиями.</strong> Это позволяет контролировать качество каждой единицы.</li>
+        <li><strong>Тестируем на себе.</strong> Сотрудники носят новинки до запуска продаж и дают обратную связь.</li>
+        <li><strong>Доставляем бережно.</strong> Курьер, Почта России или самовывоз — выбираете вы.</li>
+      </ol>
+    </section>
+
+    <!-- ===== Команда ===== -->
+    <section class="section">
+      <h2>Наша команда</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-card__content">
+            <h3 class="product-card__title">Анна Смирнова</h3>
+            <p class="product-card__description">Основатель и дизайнер. Отвечает за коллекции и подбор тканей.</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-card__content">
+            <h3 class="product-card__title">Дмитрий Кузнецов</h3>
+            <p class="product-card__description">Руководитель производства. Следит за качеством пошива и сроками.</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-card__content">
+            <h3 class="product-card__title">Мария Орлова</h3>
+            <p class="product-card__description">Служба заботы. Помогает с размерами, заказами и возвратами.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Гарантии ===== -->
+    <section class="section">
+      <h2>Гарантии и сервис</h2>
+      <ul class="advantages-list">
+        <li><strong>Обмен в течение 14 дней</strong> при сохранении бирок и упаковки.</li>
+        <li><strong>Честный состав</strong> — указываем реальный процент волокон на каждой карточке.</li>
+        <li><strong>Помощь с размером</strong> — консультируем по таблице размеров и параметрам.</li>
+        <li><strong>Поддержка 24/7</strong> — чат на сайте и Telegram @dress_shop.</li>
       </ul>
     </section>
 
+    <!-- ===== FAQ ===== -->
+    <section class="section">
+      <h2>Часто задаваемые вопросы</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-item__question">Где вы находитесь?</summary>
+          <p class="faq-item__answer">Наш шоурум и пункт самовывоза: г. Москва, ул. Модная, д. 1. Работаем ежедневно с 10:00 до 21:00. Карта — ниже на этой странице.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Можно ли примерить перед покупкой?</summary>
+          <p class="faq-item__answer">Да, при самовывозе вы можете примерить вещь на месте и обменять на другой размер, если что-то не подойдёт.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-item__question">Как быстро вы доставляете?</summary>
+          <p class="faq-item__answer">По Москве — 1–2 дня курьером, по России — 3–7 дней Почтой России. Самовывоз доступен в день оформления заказа.</p>
+        </details>
+      </div>
+    </section>
+
+
+    <!-- ===== CTA ===== -->
     <section class="section">
       <h2>Присоединяйтесь к нам</h2>
       <p>Изучите наш <a href="catalog.html" style="color: var(--color-primary); text-decoration: underline;">каталог</a> и найдите свою идеальную вещь!</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+        <a class="button button--primary" href="catalog.html" style="padding: 12px 24px; font-size: 16px; font-weight: bold;">Перейти в каталог</a>
+        <a class="button button--secondary" href="contacts.html#feedback" style="padding: 12px 24px; font-size: 16px; font-weight: bold;">Написать нам</a>
+      </div>
     </section>
   </main>
 
@@ -112,8 +229,6 @@
           <li><a href="catalog.html" style="color: #ccc; text-decoration: none;">Каталог</a></li>
           <li><a href="about.html" style="color: #ccc; text-decoration: none;">О нас</a></li>
           <li><a href="contacts.html" style="color: #ccc; text-decoration: none;">Контакты</a></li>
-          <li><a href="profile.html" style="color: #ccc; text-decoration: none;">Профиль</a></li>
-          <li><a href="reviews-master.html" style="color: #ccc; text-decoration: none;">Мастер отзывов</a></li>
         </ul>
       </div>
 

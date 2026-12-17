@@ -164,7 +164,6 @@ a:focus-visible {
 
 .site-nav__list {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: var(--space-md);
@@ -1290,3 +1289,20 @@ body.dark-theme {
 #recently-viewed .products-grid {
   margin-top: 24px;
 }
+
+/* Пункты меню — никогда не переносятся по словам */
+.site-nav__list {
+  flex-wrap: nowrap !important;
+}
+
+.site-nav__item {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+.site-nav__link {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+
